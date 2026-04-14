@@ -1,0 +1,2142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Everbridge AM/CSM Quick Reference Hub</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --panel:#ffffff;
+      --text:#0b1220;
+      --muted:#5b6475;
+      --border:#e6e9f1;
+      --blue:#1f73ff;
+      --shadow:0 18px 55px rgba(15, 23, 42, .12);
+      --radius:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);}
+    .wrap{max-width:1200px;margin:0 auto;padding:28px 16px 80px}
+
+    header{
+      display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
+      margin-bottom:14px;
+    }
+    h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .sub{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.45;max-width:820px}
+
+    .chipRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+    .pill{
+      background:#fff;border:1px solid var(--border);border-radius:999px;
+      padding:9px 10px;display:flex;gap:8px;align-items:center;
+      box-shadow:0 10px 30px rgba(15, 23, 42, .06);
+    }
+    .pill input{
+      border:0;outline:none;background:transparent;
+      font-size:13px;color:var(--text);min-width:280px
+    }
+    .btn{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:9px 12px;
+      cursor:pointer;
+      font-size:13px;
+      box-shadow:0 10px 30px rgba(15, 23, 42, .06);
+    }
+    .btn:hover{border-color:#d7dcf0}
+
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 300px;
+      gap:14px;
+      align-items:start;
+    }
+
+    .panel{
+      background:var(--panel);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .tabs{
+      display:flex;gap:18px;
+      border-bottom:1px solid var(--border);
+      padding:14px 16px;
+      align-items:center;
+    }
+    .tab{
+      font-size:13px;
+      color:var(--muted);
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius:999px;
+      user-select:none;
+    }
+    .tab.active{
+      color:var(--blue);
+      background:rgba(31,115,255,.08);
+      font-weight:600;
+    }
+
+    .content{padding:14px 16px 6px}
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid var(--border);
+      align-items:center;
+    }
+    .row:last-child{border-bottom:0}
+
+    .left{display:flex;gap:10px;align-items:flex-start;min-width:0}
+    .labelWrap{min-width:0}
+    .label{
+      font-size:13px;
+      font-weight:600;
+      cursor:pointer;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+    }
+    .hint{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+
+    .info{
+      width:18px;height:18px;border-radius:999px;
+      border:1px solid var(--border);
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:12px;color:var(--muted);
+      cursor:pointer;
+      flex:0 0 auto;
+      user-select:none;
+    }
+    .info:hover{border-color:#d7dcf0;color:#3f4a60}
+
+    .toggle{
+      width:42px;height:24px;
+      border-radius:999px;
+      background:#cfd6e6;
+      position:relative;
+      cursor:pointer;
+      flex:0 0 auto;
+      border:1px solid #c7cfe3;
+    }
+    .toggle.on{background:rgba(31,115,255,.22);border-color:rgba(31,115,255,.25)}
+    .knob{
+      width:20px;height:20px;border-radius:999px;
+      background:#fff;
+      position:absolute;top:50%;left:2px;
+      transform:translateY(-50%);
+      box-shadow:0 4px 12px rgba(15, 23, 42, .18);
+      transition:left .16s ease;
+    }
+    .toggle.on .knob{left:20px}
+    .state{font-size:12px;color:var(--muted);margin-left:8px;width:28px;text-align:left}
+
+    .right{display:flex;align-items:center;gap:10px}
+
+    .select{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:12px;
+      padding:10px 12px;
+      font-size:13px;
+      cursor:pointer;
+      min-width:210px;
+    }
+    .num{
+      width:64px;
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:12px;
+      padding:10px 10px;
+      font-size:13px;
+    }
+
+    /* Right-side nav (future sections) */
+    .side{
+      position:sticky;
+      top:16px;
+      padding:14px 14px 10px;
+    }
+    .side h2{
+      margin:0 0 10px;
+      font-size:13px;
+      color:#2b3a58;
+      letter-spacing:.2px;
+    }
+    .nav{display:flex;flex-direction:column;gap:6px;}
+    .navItem{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:12px;
+      padding:10px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      cursor:pointer;
+      box-shadow:0 10px 30px rgba(15, 23, 42, .06);
+      font-size:13px;
+      color:#1b263f;
+    }
+    .navItem small{color:var(--muted);font-size:12px}
+    .navItem.active{
+      border-color:rgba(31,115,255,.35);
+      background:rgba(31,115,255,.06);
+      color:var(--blue);
+      font-weight:600;
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.35);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width:min(860px, 100%);
+      background:#fff;
+      border-radius:18px;
+      border:1px solid var(--border);
+      box-shadow:0 30px 90px rgba(15, 23, 42, .35);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding:14px 16px;
+      border-bottom:1px solid var(--border);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      background:linear-gradient(180deg, rgba(31,115,255,.08), rgba(31,115,255,0));
+    }
+    .modalHead h3{margin:0;font-size:16px}
+    .meta{margin-top:6px;color:var(--muted);font-size:12px}
+    .close{
+      border:1px solid var(--border);
+      background:#fff;
+      border-radius:999px;
+      padding:9px 11px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .modalBody{
+      padding:14px 16px 16px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:12px;
+    }
+    .box{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      background:rgba(245,247,251,.55);
+    }
+    .box h4{margin:0 0 8px;font-size:12px;letter-spacing:.35px;text-transform:uppercase;color:#2b3a58}
+    .box p, .box li{margin:0;color:#44506a;font-size:13px;line-height:1.45}
+    .box ul{margin:8px 0 0 18px}
+    .mono{
+      font-family:var(--mono);
+      font-size:12px;
+      white-space:pre-wrap;
+      background:#fff;
+      border:1px solid var(--border);
+      padding:10px;
+      border-radius:12px;
+      color:#2b3a58;
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    .toast{
+      position:fixed;
+      bottom:18px;left:50%;transform:translateX(-50%);
+      background:#0b1220;
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      display:none;
+      z-index:70;
+      font-size:13px;
+      box-shadow:0 20px 55px rgba(0,0,0,.25);
+    }
+    .toast.show{display:block}
+
+    @media (max-width: 980px){
+      .layout{grid-template-columns:1fr}
+      .side{position:relative;top:auto}
+    }
+    @media (max-width: 860px){
+      .modalBody{grid-template-columns:1fr}
+      .pill input{min-width:0;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1 id="pageTitle">Everbridge AM/CSM Quick Reference Hub</h1>
+        <div class="sub" id="pageSub">
+          Click any setting name or the <b>i</b> icon to open a pop-up with: what it does, when to use it, operational considerations, and CSM recommended best practices. &nbsp;·&nbsp; <span style="color:#5b6475">Last updated: June 2025</span>
+        </div>
+        <div class="chipRow">
+          <div class="pill">🔎 <input id="search" placeholder="Search (e.g., simulation, confirmation, delivery, cycles, broadcast)" /></div>
+          <button class="btn" id="reset">Reset</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="btn" id="copyAll">Copy all blurbs (current tab)</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Default Options tabs">
+          <div class="tab active" data-tab="general" role="tab" aria-selected="true">General</div>
+          <div class="tab" data-tab="incidents" role="tab" aria-selected="false">Incidents</div>
+          <div class="tab" data-tab="mobile" role="tab" aria-selected="false">Everbridge Mobile App</div>
+        </div>
+
+        <div class="content" id="content"></div>
+      </div>
+
+      <div class="panel side" aria-label="Notifications settings navigation">
+        <h2>Sections</h2>
+        <div class="nav" id="nav">
+          <div class="navItem active" data-page="default"><span>Default Options</span></div>
+          <div class="navItem" data-page="sms"><span>SMS Options</span></div>
+          <div class="navItem" data-page="sender"><span>Sender Information</span></div>
+          <div class="navItem" data-page="delivery"><span>Delivery Methods</span></div>
+          <div class="navItem" data-page="throttle"><span>Broadcast Throttling</span></div>
+          <div class="navItem" data-page="bridges"><span>Conference Bridges</span></div>
+          <div class="navItem" data-page="phone"><span>Phone Options</span></div>
+          <div class="navItem" data-page="email"><span>Email - Header & Footer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modalHead">
+        <div>
+          <h3 id="mTitle">Setting</h3>
+          <div class="meta" id="mMeta"></div>
+        </div>
+        <button class="close" id="close">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="box">
+          <h4>What it does</h4>
+          <p id="mWhat"></p>
+
+          <div style="height:10px"></div>
+          <h4>CSM recommended best practice</h4>
+          <ul id="mBest"></ul>
+
+          <div class="actions">
+            <button class="btn" id="copyTalk">Copy talk track</button>
+            <button class="btn" id="copyBest">Copy best practices</button>
+          </div>
+        </div>
+
+        <div class="box">
+          <h4>Quick guidance</h4>
+          <p><b>When to use:</b> <span id="mWhen"></span></p>
+          <p style="margin-top:8px"><b>Operational considerations:</b> <span id="mWatch"></span></p>
+
+          <div style="height:12px"></div>
+          <h4>Talk track</h4>
+          <div class="mono" id="mTalk"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied.</div>
+
+  <script>
+    // =========================
+    // Data: Settings + Pop-ups
+    // =========================
+    const PAGES = {
+      default: {
+      general: [
+        {
+          id: "communications_exercise_mode",
+          label: "Communications Exercise Mode",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "When toggled on, operators can mark a Communication (in the Everbridge 360 Communications module) as an exercise. The word DRILL is prepended to the message title and body so recipients immediately know it is a drill. Unlike Simulation Mode, exercise communications are delivered to real contacts and consume usage.",
+            when: "Use for planned drills using the Everbridge 360 Communications workflow where delivery to real contacts and reporting are required.",
+            watch: "Exercise Communications consume usage credits. Coordinate timing and inform stakeholders in advance to avoid confusion. This is distinct from Simulation Mode (no delivery, no credits) and from the Incidents Exercise Mode toggle.",
+            best: [
+              "Enable Communications Exercise Mode so operators have the drill option available when launching Communications from Everbridge 360.",
+              "Use Exercise Mode for planned drills where delivery and after-action reporting are needed.",
+              "Review reports after drills to validate contact data, delivery paths, and confirmation rates."
+            ],
+            talk: "Communications Exercise Mode enables drill sends via the Everbridge 360 Communications workflow. Messages are delivered to real contacts with DRILL prepended, and usage is consumed. Use it when you need a real delivery drill with reporting."
+          }
+        },
+        {
+          id: "operator_confirmation",
+          label: "Operator Confirmation",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "When enabled, Operator Confirmation requires a second authorized user to confirm and approve a notification before it is sent. This adds a two-person authorization layer to the send process, which can be important for organizations with strict governance requirements around emergency communications.",
+            when: "Use when your organization requires a second approver before any notification is sent, such as in government, public safety, or highly regulated environments.",
+            watch: "Operator Confirmation can delay sends if the confirming operator is unavailable. Everbridge recommends leaving this off unless a two-person authorization requirement is a firm organizational policy. Ensure the confirming operator role is staffed and available during operational hours.",
+            best: [
+              "Only enable Operator Confirmation if your organization has a documented two-person authorization policy for notifications.",
+              "If enabled, ensure the confirming operator role is clearly assigned and that backup coverage is always available.",
+              "Test the confirmation workflow during drills to ensure no delays occur during a real event."
+            ],
+            talk: "Operator Confirmation adds a second-user approval step before a notification sends. It is off by default and should only be enabled when a two-person authorization requirement is a firm policy — otherwise it risks delaying critical sends."
+          }
+        },
+        {
+          id: "update_polling_responses",
+          label: "Update Polling Responses",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "When enabled, contacts who have already responded to a polling notification can update their response. This allows recipients to change their answer if their situation changes after the initial reply.",
+            when: "Use when your organization sends polling notifications where recipient situations may evolve during the event — for example, a wellness check or resource availability poll during an extended incident.",
+            watch: "Allowing response updates can change your reported polling totals and quota counts as the broadcast progresses. If polling results are being used to drive operational decisions, monitor for response changes during the broadcast.",
+            best: [
+              "Enable Update Polling Responses for wellness checks, staffing requests, or any poll where contact circumstances may change.",
+              "Communicate to recipients that they can update their response if their situation changes.",
+              "Monitor polling results in real time during the broadcast to account for updated responses."
+            ],
+            talk: "Update Polling Responses allows contacts to change their poll answer after their initial reply. It is useful for dynamic situations like wellness checks where a contact's status may change during an active incident."
+          }
+        },
+        {
+          id: "review_step",
+          label: "Review (Notification / Incident / Communication)",
+          type: "info",
+          info: {
+            what: "The Review setting enables a pre-send review step for three notification types: Notification Review, Incident Review, and Communication Review. Each can be toggled on independently and can optionally be set as Required for Launch. When Required for Launch is checked, the operator cannot skip the review step. When it is unchecked, the review is prompted but can be bypassed.",
+            when: "Use to enforce a pre-send checkpoint that lets operators validate message content, recipients, delivery paths, and settings before launch. Especially valuable for organizations with high send volumes or less experienced operators.",
+            watch: "Required for Launch review steps can delay time-critical sends if an operator is not prepared to review. For active-shooter or life-safety incidents, requiring review may not be appropriate. Consider enabling review without requiring it for launch on high-urgency notification types.",
+            best: [
+              "Enable Notification Review, Incident Review, and Communication Review for all organizations as a best practice.",
+              "Use Required for Launch selectively — enable it for routine or scheduled sends, but consider leaving it optional for high-urgency incident types.",
+              "Train operators on the review step workflow so it becomes a fast habit rather than a friction point."
+            ],
+            talk: "Review steps give operators a final checkpoint before send to catch errors in message content, recipients, or settings. All three review types can be enabled independently, and Required for Launch can be set per type. Recommend enabling all three — but only require it for launch on non-urgent message types."
+          }
+        },
+        {
+          id: "follow_up_include_previous_email",
+          label: "Follow Up/Update/Close: Include Previous Email Message",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "When enabled, follow-up, update, and close notifications sent via email will automatically include the content of the previous email message in the body, similar to a reply thread. This gives recipients context about the original communication when they receive subsequent messages.",
+            when: "Use when your organization sends multi-phase incident communications via email and wants recipients to see the full message history in each follow-up email.",
+            watch: "Including previous email content increases the email body length with each successive send. For incidents with many update phases, emails can become very long. Ensure your email header and footer are configured correctly so the appended content displays cleanly.",
+            best: [
+              "Enable this setting if your organization uses email as a primary delivery path for multi-phase incident communications.",
+              "Test the follow-up email layout during a drill to confirm the previous message content displays correctly.",
+              "Consider whether your audience benefits from the full message history or if a concise update-only format is more appropriate."
+            ],
+            talk: "Follow Up/Update/Close: Include Previous Email Message appends the prior email content to each successive send, giving recipients a message thread view. It is off by default — enable it if your organization relies on email for multi-phase incidents and recipients benefit from the full context."
+          }
+        },
+        {
+          id: "simulation_mode",
+          label: "Simulation Mode",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Toggle on to enable users to practice sending notifications without notifying any organization contacts. To send a notification in Simulation Mode, users must turn off the \"Go Live\" toggle when drafting a new notification.",
+            when: "Use for training, onboarding, and validation when users need to practice sending notifications without contacting real recipients.",
+            watch: "Simulation Mode does not deliver notifications to contacts and does not consume usage. Simulation Mode is intended for practice and workflow validation, not carrier/device delivery validation.",
+            best: [
+              "Turn on Simulation Mode for any training needs.",
+              "Use Access > Roles to configure a user permission to restrict to Simulation Mode only, as needed.",
+              "Use Simulation Mode to validate templates, targeting, and workflow steps before live use."
+            ],
+            talk: "Simulation Mode allows users to practice sending notifications without delivering to any organization contacts. To send in Simulation Mode, the user turns off the Go Live toggle while drafting the notification."
+          }
+        },
+        {
+          id: "imminent_threat_to_life",
+          label: "Imminent Threat to Life",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Toggle on if your organization uses life safety notifications. Using this feature gives the notification priority over any other message in the system.",
+            when: "Use for life safety notifications where rapid reach and prioritization are required.",
+            watch: "Use only for true life safety events to reduce alert fatigue and maintain program integrity.",
+            best: [
+              "Align usage to your organization’s life safety policy and event types.",
+              "Use concise, directive messaging for life safety notifications.",
+              "Validate delivery order and timing to support urgent reach."
+            ],
+            talk: "Imminent Threat to Life is used for life safety notifications and provides message priority over other messages in the system."
+          }
+        },
+        {
+          id: "request_confirmation",
+          label: "Request Confirmation",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Request a confirmation of receipt from message recipients. For example, in a notification sent to an email address, Everbridge includes a hyperlink for the users to confirm receipt of the message. In a voice message, users are prompted to press a key. The Notification Report reflects who confirmed receipt of your notification.",
+            when: "Use when you need recipients to confirm receipt, support accountability, or track engagement.",
+            watch: "If confirmations are used too frequently, response rates may decrease. Ensure you have an operational process to review and act on confirmations and non-responses.",
+            best: [
+              "It is recommended to activate this feature.",
+              "Use confirmation to understand how contacts receive messages and reduce message fatigue by stopping further notices once confirmed.",
+              "Align confirmation usage to the operational workflow for follow-up and reporting."
+            ],
+            talk: "Request Confirmation enables recipients to confirm receipt of a notification, and reporting reflects who confirmed."
+          }
+        },
+        {
+          id: "delivery_order",
+          label: "Delivery Order",
+          type: "select",
+          defaultValue: "Organization Default",
+          options: ["Account Default", "Organization Default", "Contact Preferred", "One-Time Custom"],
+          info: {
+            what: "Select the order of the delivery methods used for the notification.",
+            when: "Use to control the sequence of delivery methods based on organizational standards and urgency.",
+            watch: "Account Default and Organization Default override the delivery method order specified in the contact record. One-Time Custom overrides all other delivery method orders for a single notification.",
+            best: [
+              "Everbridge recommends Organization Default as the delivery order.",
+              "Set to Organization Default unless the Member Portal is configured to allow contacts to change their delivery method order.",
+              "Keep delivery order consistent to reduce operator decision-making during time-sensitive events."
+            ],
+            talk: "Delivery Order controls which delivery methods are attempted first and how the system sequences delivery methods."
+          }
+        },
+        {
+          id: "interval_between_delivery_methods",
+          label: "Interval Between Delivery Methods",
+          type: "number",
+          unit: "min(s)",
+          defaultValue: 3,
+          info: {
+            what: "Controls how long the system waits before moving on to the next delivery method for a contact. If the contact confirms one path, then the system does not attempt a notification to subsequent paths.",
+            when: "Use to balance escalation speed and recipient time to confirm receipt.",
+            watch: "Long intervals can slow reach during urgent events. Short intervals may reduce time for recipients to confirm before other paths are attempted.",
+            best: [
+              "Everbridge recommends a two to five minute interval between methods to give contacts time to confirm the message.",
+              "Use shorter intervals for urgent notifications and longer intervals for low-urgency messaging as needed.",
+              "Validate timing during drills and refine based on reporting."
+            ],
+            talk: "This setting controls how quickly the system escalates from one delivery method to the next for a contact."
+          }
+        },
+        {
+          id: "contact_cycles",
+          label: "Contact Cycles",
+          type: "cycles",
+          defaultMax: 2,
+          defaultDefault: 1,
+          info: {
+            what: "Sets the number of times Everbridge Suite should attempt to notify contacts. Only contacts that have not confirmed a message will be notified again.",
+            when: "Use when retry attempts are needed to improve reach for critical notifications.",
+            watch: "Higher cycle counts increase repeated contact attempts and can contribute to message fatigue.",
+            best: [
+              "It is recommended to set the Maximum to 2–3 and the Default to 1 to help with message fatigue.",
+              "These settings can be changed per notification for more aggressive alerts when required.",
+              "Tune cycles based on operational needs and recipient feedback."
+            ],
+            talk: "Contact Cycles control how many times the system attempts to notify contacts who have not confirmed receipt."
+          }
+        },
+        {
+          id: "interval_between_cycles",
+          label: "Interval Between Cycles",
+          type: "number",
+          unit: "min(s)",
+          defaultValue: 5,
+          info: {
+            what: "Controls how long the system waits before trying the next cycle.",
+            when: "Use when Contact Cycles are greater than 1 and you need a pause before retrying delivery methods again.",
+            watch: "Only contacts that have not confirmed will be notified again. Too short can feel repetitive; too long can delay reach for critical notifications.",
+            best: [
+              "Everbridge recommends an interval of 5–10 minutes between cycles to allow contacts time to confirm before the system goes through delivery methods again.",
+              "Tune interval length based on urgency and recipient behavior.",
+              "Review drill results and adjust as needed."
+            ],
+            talk: "Interval Between Cycles determines the wait time before the system retries delivery methods for contacts who have not confirmed."
+          }
+        },
+        {
+          id: "broadcast_duration",
+          label: "Broadcast Duration",
+          type: "number",
+          unit: "hour(s)",
+          defaultValue: 24,
+          info: {
+            what: "Defines how long the notification remains active before closing.",
+            when: "Use longer durations when recipients may need more time to access content and confirm receipt, including SmartPath usage.",
+            watch: "A longer duration provides a longer period to confirm receipt without confirmations showing as “Confirmed Late” after the broadcast has ended.",
+            best: [
+              "With SmartPath, Everbridge recommends Broadcast Duration is set to 24 hours.",
+              "A longer duration provides contacts ample time to retrieve SMS messages over 160 characters and access SmartPath links.",
+              "Align duration to operational needs and confirmation expectations."
+            ],
+            talk: "Broadcast Duration defines the active period of a notification and affects how long recipients have to confirm."
+          }
+        },
+        {
+          id: "escalation",
+          label: "Escalation",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Allows users to define an escalation policy within a notification. This feature allows you to escalate the notification to another group or department when further action is needed.",
+            when: "Use when notifications require routing or follow-up by another team or an escalation path based on outcomes.",
+            watch: "Escalation policies should align to operational ownership to avoid unnecessary escalations.",
+            best: [
+              "Configure escalation policies per your company and message needs.",
+              "Test escalation behavior during drills or controlled sends.",
+              "Document escalation ownership and expectations."
+            ],
+            talk: "Escalation supports routing a notification to another group or department when additional action is required."
+          }
+        },
+        {
+          id: "custom_email_ema_message",
+          label: "Custom Email/EMA Message",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Enabling Separate Email Content supports rich text formatting for notifications sent via email and push alert. With rich text formatting you can use different colors, fonts, insert tables, and include your organization’s logo or banner.",
+            when: "Use when email or push notifications require formatting, structure, or branding beyond plain text.",
+            watch: "Ensure formatted content remains readable on mobile devices and that critical details are also included in shorter channels as needed.",
+            best: [
+              "Enable Separate Email Content as a best practice to support branding and readability.",
+              "Use organization-approved templates and branding elements.",
+              "Keep formatting aligned to accessibility and mobile readability."
+            ],
+            talk: "Separate email content enables richer formatting and branding for email and push notifications."
+          }
+        },
+        {
+          id: "attachment",
+          label: "Attachment",
+          type: "number",
+          unit: "day(s)",
+          defaultValue: 7,
+          info: {
+            what: "When an attachment size is more than 20 MB, the attachment file is delivered as an attachment link in the notification footer. You can set the number of days before the link expires.",
+            when: "Use when distributing documents or files and you need to control the attachment link expiration period.",
+            watch: "If the link expires too soon, recipients may not be able to access the file. If it is too long, access may remain available beyond operational needs.",
+            best: [
+              "Set link expiration based on operational needs and recipient access timelines.",
+              "Use attachments selectively and include key details in the message body.",
+              "Validate access behavior for larger files."
+            ],
+            talk: "Attachment settings control how large files are delivered and how long attachment links remain available."
+          }
+        },
+        {
+          id: "send_by_phone",
+          label: "Send by Phone",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Everbridge offers the Launch by phone premium feature to provide a backup method for message senders to launch notifications and/or incidents.",
+            when: "Use as a backup method when a sender cannot log in to the Manager Portal.",
+            watch: "Ensure the feature is enabled, tested, and that the appropriate users have permissions and procedures documented.",
+            best: [
+              "Everbridge recommends having this feature turned on.",
+              "Test Launch by phone periodically as part of preparedness.",
+              "Ensure operator procedures are documented."
+            ],
+            talk: "Send by Phone provides a backup method to launch notifications or incidents if the sender cannot access the Manager Portal."
+          }
+        },
+        {
+          id: "voice_delivery_pin",
+          label: "Voice Delivery PIN",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "Ensures your notifications sent to a phone path are only heard by an authorized recipient by prompting recipients to enter a PIN before the message plays.",
+            when: "Use when voice message confidentiality is required and contacts can reliably enter a PIN.",
+            watch: "PIN requirements can delay message access. Everbridge recommends leaving this feature turned off.",
+            best: [
+              "Everbridge recommends leaving this feature turned off.",
+              "If enabled, distribute the PIN to contacts before sending a voice notification.",
+              "Senders can disable this option per notification when appropriate."
+            ],
+            talk: "Voice Delivery PIN restricts voice message playback by requiring a recipient-entered PIN before the notification is played."
+          }
+        },
+        {
+          id: "voicemail_preference",
+          label: "Voicemail Preference",
+          type: "select",
+          defaultValue: "Message Only",
+          options: ["Message Only", "Message With Confirmation", "No Message"],
+          info: {
+            what: "Controls voicemail handling for voice notifications.",
+            when: "Use to align voicemail behavior to your notification program requirements.",
+            watch: "Selecting No Message prevents leaving a voicemail, which may reduce reach depending on recipient behavior.",
+            best: [
+              "Message Only is the recommended best practice as this setting will allow the system to leave the notification on a recipient’s voicemail."
+            ],
+            talk: "Voicemail Preference controls whether and how the system leaves a message when a call reaches voicemail."
+          }
+        },
+        {
+          id: "notification_language",
+          label: "Notification Language",
+          type: "select",
+          defaultValue: "English (US)",
+          options: ["English (US)", "Spanish", "French", "German", "Portuguese", "Other (configured)"],
+          info: {
+            what: "Includes the language-appropriate text or voice prompts in each message. The Language setting is also used to convert your message text into an audio message for notifications sent to voice paths. This feature will not translate the message sent via SMS, email, or other text channels.",
+            when: "Use when operators need language-appropriate prompts or voice rendering for multilingual recipients.",
+            watch: "This setting does not translate message content for SMS, email, or other text channels.",
+            best: [
+              "Allow users to select the appropriate language when preparing a new notification.",
+              "Use language settings to support voice prompts and audio conversion for voice paths.",
+              "Use translated templates or workflows for translated message content, where configured."
+            ],
+            talk: "Notification Language controls language-specific prompts and voice rendering. It does not translate SMS or email message text."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "scenario_manager",
+          label: "Scenario Manager",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Creating scenarios to cover specific situations where multiple messages to multiple audiences need to be sent all at once. Scenarios can also be used to send the same incident notification in different languages using automated translation or manual translations.",
+            when: "Use for repeatable incident workflows where multiple audiences and messages must be launched consistently.",
+            watch: "Scenarios should be maintained as processes, templates, and audiences change to ensure operational accuracy.",
+            best: [
+              "Create scenarios for common incident types to standardize response communications.",
+              "Use scenarios to support multilingual messaging where configured.",
+              "Test scenarios in training to validate audiences, templates, and steps."
+            ],
+            talk: "Scenario Manager supports building repeatable incident communication workflows for consistent multi-message, multi-audience execution."
+          }
+        },
+        {
+          id: "exercise_mode_incidents",
+          label: "Exercise Mode",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "When toggled on, the word DRILL is prepended to the message title and message text. When Exercise Mode is on, you can only use Test mode for IPAWS. Exercise Mode delivers messages to contacts and uses credits.",
+            when: "Use for training exercises when the notification needs to be delivered to contacts, unlike Simulation Mode.",
+            watch: "Exercise Mode is live delivery and uses credits. Coordinate timing and stakeholders to avoid confusion.",
+            best: [
+              "Use Exercise Mode for planned drills with clear “DRILL” messaging.",
+              "Use Exercise Mode when delivery and reporting are required during training.",
+              "Review reporting after drills to improve contact data and workflows."
+            ],
+            talk: "Exercise Mode delivers messages to contacts for drills and prepends DRILL to indicate the message is an exercise."
+          }
+        },
+        {
+          id: "incident_chat",
+          label: "Incident Chat",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "Incident Chat is a feature of the Incident Communications product which allows contacts to be invited to chat in the Everbridge Mobile App from an incident.",
+            when: "Use when incident response requires real-time coordination with app-based contacts.",
+            watch: "Chat requires the Everbridge Mobile App and appropriate invitation workflows and permissions.",
+            best: [
+              "Define which roles or groups will be invited to chat for each incident type.",
+              "Use chat as part of the incident operational process for coordination and updates.",
+              "Train operators on chat invitations and expectations."
+            ],
+            talk: "Incident Chat supports app-based coordination by inviting contacts into a chat session associated with an incident."
+          }
+        },
+        {
+          id: "incident_notification_review_step",
+          label: "Incident Notification Review Step",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Toggling to Yes enables a review step before sending or scheduling. When enabled, a review step can be required for launch or optional (skippable).",
+            when: "Use to validate message content, contacts, and settings prior to sending or scheduling.",
+            watch: "Required review steps can delay urgent sends if reviewers are not available.",
+            best: [
+              "It is highly recommended to use this feature.",
+              "Use Required for Launch selectively based on message type and governance needs.",
+              "Ensure reviewers are trained and available to avoid delays."
+            ],
+            talk: "The review step provides a checkpoint before launch to validate the incident notification prior to sending."
+          }
+        },
+        {
+          id: "escalation_incidents",
+          label: "Escalation",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Allow users to define an escalation policy within incidents. This feature allows you to escalate the incident to another group or department when further action is needed.",
+            when: "Use when incidents require routing or follow-up by another team based on outcomes.",
+            watch: "Escalation policies should align to operational ownership to prevent unnecessary escalations.",
+            best: [
+              "Configure escalation policies per your company and incident needs.",
+              "Validate escalation behavior in training or controlled events.",
+              "Document escalation ownership and expectations."
+            ],
+            talk: "Escalation supports routing an incident to another group or department when additional action is required."
+          }
+        },
+        {
+          id: "contact_batching",
+          label: "Contact Batching",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Selecting the Incident Management check box enables messages to be sent to contacts in batches until the number of responses is met or the broadcast duration ends.",
+            when: "Use when you need to notify a batch of contacts before notifying another group based on response thresholds or operational needs.",
+            watch: "Batching may delay delivery to later groups and requires monitoring response thresholds and timing.",
+            best: [
+              "Use batching when a phased notification approach is required.",
+              "Define response thresholds and escalation steps in advance.",
+              "Monitor results during the broadcast to adjust as needed."
+            ],
+            talk: "Contact Batching supports phased incident messaging by sending notifications in batches until response thresholds or broadcast limits are met."
+          }
+        },
+        {
+          id: "send_by_phone_incidents",
+          label: "Send by Phone",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Everbridge offers the Launch by phone premium feature to provide a backup method for message senders to launch notifications and/or incidents.",
+            when: "Use as a backup method when a sender cannot log in to the Manager Portal.",
+            watch: "Ensure launch-by-phone procedures are tested and that the right users have permissions.",
+            best: [
+              "Enable Send by Phone to provide a backup send method for incidents.",
+              "Test periodically to confirm readiness.",
+              "Document operator procedures for incident launch by phone."
+            ],
+            talk: "Send by Phone provides a backup method to launch incidents if the sender cannot access the Manager Portal."
+          }
+        },
+        {
+          id: "pin_verification",
+          label: "PIN Verification",
+          type: "toggle",
+          defaultOn: false,
+          info: {
+            what: "Requires the sender to provide a 4–8 digit code before they send the notification directly through the website or Everbridge Mobile App. This does not apply for notifications sent through REST APIs or other automated processes. Administrators can add up to 10 Verification PIN numbers for their organization.",
+            when: "Use when an additional security step is required for manual incident sends.",
+            watch: "PIN Verification may delay incident launch. Everbridge recommends having this feature turned off to avoid any delay in sending an incident.",
+            best: [
+              "Everbridge recommends having this feature turned off to avoid delay in sending an incident.",
+              "If enabled, keep PIN management controlled and documented.",
+              "Ensure operators understand when PIN Verification applies."
+            ],
+            talk: "PIN Verification requires a sender-entered code before sending from the website or mobile app, supporting additional security for manual sends."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "mobile_app_message_sharing",
+          label: "Message Sharing",
+          type: "toggle",
+          defaultOn: true,
+          info: {
+            what: "Message Sharing controls whether recipients can share notification messages they receive via the Everbridge Mobile App. When enabled, a sharing option is available to app recipients. The Default to On checkbox controls whether Message Sharing is turned on by default for every new notification, or whether operators must manually enable it per send.",
+            when: "Use when your organization wants to allow or restrict contacts from forwarding notification content to others via the mobile app.",
+            watch: "If Message Sharing is enabled, contacts can share notification content outside the intended recipient list. For sensitive or confidential notifications — such as internal security alerts — consider whether sharing should be allowed or disabled.",
+            best: [
+              "Enable Message Sharing for general awareness notifications where broader distribution is beneficial.",
+              "Disable Message Sharing or uncheck Default to On for sensitive, confidential, or need-to-know notifications.",
+              "Communicate to contacts what types of notifications are appropriate to share and which should remain confidential."
+            ],
+            talk: "Message Sharing lets mobile app recipients forward notifications to others. It is on by default — disable it or uncheck Default to On for sensitive communications where you need to control who sees the message."
+          }
+        },
+        {
+          id: "mobile_app_secure_push",
+          label: "Secure Push Messages to Contacts",
+          type: "info",
+          info: {
+            what: "Secure Push Messages to Contacts controls whether push notifications sent to the Everbridge Mobile App are delivered securely. When the Contacts checkbox is selected, push message content is not displayed in the device notification preview — recipients must open the app to read the full message. This prevents sensitive notification content from being visible on the lock screen or in the notification shade.",
+            when: "Use when your organization sends sensitive or confidential notifications via the mobile app and does not want message content visible in device notification previews.",
+            watch: "Enabling Secure Push requires recipients to open the Everbridge Mobile App to read the notification, adding a step to the delivery experience. Recipients who do not open the app promptly may be slower to act on time-sensitive messages.",
+            best: [
+              "Enable Secure Push for organizations that send sensitive notifications such as HR communications, security alerts, or executive notifications.",
+              "Communicate to contacts that they will need to open the Everbridge Mobile App to read secure push notifications.",
+              "Test the secure push experience on both iOS and Android to confirm content is hidden in the notification preview as expected."
+            ],
+            talk: "Secure Push hides notification content from the device lock screen and notification preview — recipients must open the app to read the message. Use it for sensitive communications where content should not be visible to anyone who glances at the device."
+          }
+        }
+      ]
+    },
+      sms: {
+      general: [
+        {
+          id:"include_title_in_sms",
+          label:"Include Title in SMS Messages",
+          type:"toggle",
+          defaultOn:true,
+          info:{
+            what:"You may consider disabling the Title in SMS Messages to reduce duplicate information taking up characters in an SMS message if that content is already in the message body. Disabling Title in SMS Messages removes the title from ALL SMS messages (including templates). If disabled, update templates to include the Title in the body if not already present and remind message senders to include any relevant information from the Title in the SMS body when sending a new message.",
+            when:"Use when your organization wants to control whether the notification title is included in SMS content.",
+            watch:"Disabling this removes the title from ALL SMS messages (including templates). If disabled, templates should be updated so key title information is included in the SMS body.",
+            best:[
+              "Consider disabling Title in SMS Messages to reduce duplicate information taking up SMS characters when the Title content is already in the message body.",
+              "If disabled, update templates to include the Title content in the SMS body if not already present.",
+              "Remind message senders to include any relevant information from the Title in the SMS body when sending a new message."
+            ],
+            talk:"Include Title in SMS Messages controls whether the notification Title is added to SMS content. Disabling can preserve SMS characters and reduce duplication, but requires templates and sender practices to include key Title information in the SMS body."
+          }
+        },
+        {
+          id:"include_short_url_in_sms_confirmation",
+          label:"Include Short URL in SMS Confirmation",
+          type:"toggle",
+          defaultOn:false,
+          info:{
+            what:"By default, when confirmation is enabled, SMS already includes instructions such as “Reply with YES to confirm receipt”. Adding a short URL subtracts from the recommended SMS message length (160 characters or less before Single SMS is activated) and may be redundant to recipients by providing two different options for confirmation.",
+            when:"Use only when your organization requires a link-based confirmation experience in addition to reply-based confirmation.",
+            watch:"Including a short URL reduces available SMS characters and may be redundant because SMS already includes reply-based confirmation instructions when confirmation is enabled.",
+            best:[
+              "Consider leaving this disabled since SMS already includes confirmation instructions when confirmation is enabled.",
+              "Avoid adding the short URL when SMS length is a priority.",
+              "If enabled, validate the recipient experience to ensure confirmation options are not confusing or redundant."
+            ],
+            talk:"Include Short URL in SMS Confirmation adds a link-based option for confirmation. In many cases it is not needed because SMS already supports reply-based confirmation instructions."
+          }
+        },
+        {
+          id:"sms_url_duration",
+          label:"SMS URL Duration",
+          type:"number",
+          unit:"day(s)",
+          defaultValue:5,
+          info:{
+            what:"A default Broadcast Duration of 24 hours plus 5 days (max) allows recipients to click the link in the SMS message when Single SMS is activated and view the message displayed on the web page for a total of up to 6 days from when the notification was launched.",
+            when:"Use when Single SMS is activated and recipients will access the notification via the SMS link to view the full message on the web page.",
+            watch:"Shorter durations may limit access for recipients who retrieve or review the message later. Longer durations may keep the message accessible beyond the operational need.",
+            best:[
+              "Use Broadcast Duration of 24 hours plus 5 days (max) to allow recipients to access the web page for a total of up to 6 days from launch when Single SMS is activated.",
+              "Align SMS URL Duration to operational needs and recipient access timelines.",
+              "Validate the recipient experience for longer SMS messages that rely on the SMS link."
+            ],
+            talk:"SMS URL Duration controls how long recipients can access the web page via the SMS link when Single SMS is activated. With 24-hour Broadcast Duration and +5 days, recipients can access the web page for up to 6 days from launch."
+          }
+        },
+        {
+          id:"header_on_sms_url_web_page",
+          label:"Header on SMS URL Web Page",
+          type:"toggle",
+          defaultOn:true,
+          info:{
+            what:"This is recommended because it allows the organization to better brand the web page. Recipients see the URL Header to help identify the origins of the message and are less likely to think they are being redirected to a third-party site to view the entire SMS notification received from their organization.",
+            when:"Use to apply organization branding on the web page recipients see after clicking the SMS link.",
+            watch:"Without the header, recipients may be less confident the page is associated with your organization and may perceive it as a third-party redirect.",
+            best:[
+              "Enable the Header on SMS URL Web Page to better brand the web page.",
+              "Use the URL Header to help recipients identify the origins of the message.",
+              "Confirm branding aligns to your organization’s approved standards."
+            ],
+            talk:"Header on SMS URL Web Page adds branded context so recipients can identify the message as coming from your organization when viewing the full notification on the web page."
+          }
+        },
+        {
+          id:"custom_badge",
+          label:"Custom Badge",
+          type:"toggle",
+          defaultOn:true,
+          info:{
+            what:"Add a company image to identify the page when contacts are directed to the page. When configured, your logo displays on the web page to identify the message as coming from your organization.",
+            when:"Use when your organization wants a visual identifier such as a logo on the SMS URL web page.",
+            watch:"Use an image that displays clearly on mobile devices and aligns to branding guidelines.",
+            best:[
+              "Add your company logo under Custom Badge so it displays on the web page to identify the message as coming from your organization.",
+              "Use a high-quality image sized for mobile display.",
+              "Align the badge to your organization’s branding guidelines."
+            ],
+            talk:"Custom Badge displays your organization’s image on the SMS URL web page to help recipients identify the message as coming from your organization."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "sms_incidents_title_strip",
+          label: "Include Title in SMS – Incidents Impact",
+          type: "info",
+          info: {
+            what: "When Include Title in SMS Messages is disabled at the organization level, this applies to ALL SMS messages — including those sent from Incident templates. If your Incident templates rely on the Title to communicate key details via SMS, disabling this setting will silently drop that content from the SMS body.",
+            when: "Review this setting when customers report that their Incident SMS messages are missing expected content, or when auditing SMS template configurations.",
+            watch: "Disabling Title in SMS affects every SMS send across the entire organization including Incidents. If disabled, every Incident template should be audited to ensure the SMS body includes any content previously carried by the Title field.",
+            best: [
+              "If Title in SMS is disabled, audit all Incident templates and confirm the SMS body includes the key information that was previously in the Title.",
+              "Remind operators building new Incident templates to include event identification in the SMS body text when Title is not included.",
+              "Use the three keys to a good Incident SMS: identify the sender source, brief description of the event, and a clear call to action."
+            ],
+            talk: "SMS Title suppression is an org-level setting that affects Incidents just as much as standard notifications. If disabled, every Incident SMS template needs to be reviewed to ensure the SMS body is complete without the Title."
+          }
+        },
+        {
+          id: "sms_incidents_phases",
+          label: "SMS Messaging – Incident Phases (New / Update / Close)",
+          type: "info",
+          info: {
+            what: "Within Incident Communications, you can create fully pre-built templates for three message phases: New (initial alert), Update (status changes), and Close (all-clear or resolution). Each phase can have its own SMS body tailored for that stage of the incident, saving operators time and reducing errors during time-sensitive events.",
+            when: "Use when helping customers configure or improve their Incident template library, especially for recurring incident types like severe weather, active threats, or IT outages.",
+            watch: "If phases are not pre-configured, operators must compose SMS messages from scratch during an active incident, increasing the risk of errors, message fatigue, and delays. Ensure each phase template follows SMS best practices: concise, clear, and action-oriented.",
+            best: [
+              "Recommend customers create fully baked New, Update, and Close phase templates for every common Incident type.",
+              "Each SMS phase should be under 160 characters where possible, or use SmartPath for longer content.",
+              "Include a retraction/correction template as a phase so operators can quickly send a follow-up if a notification was sent in error."
+            ],
+            talk: "Incident phase templates let operators launch a pre-written New, Update, or Close message instantly rather than composing under pressure. For SMS specifically, each phase should be concise with a clear call to action."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "sms_vs_push_delivery",
+          label: "SMS vs. Mobile App Push – Delivery Comparison",
+          type: "info",
+          info: {
+            what: "SMS and Everbridge Mobile App push are both text-based delivery paths but behave differently. SMS reaches any mobile number regardless of app enrollment, while push requires the Everbridge Mobile App to be installed with notifications enabled. SMS has a 160-character single segment limit (with SmartPath providing a link to the full message), while push notifications support longer content natively. Both paths support confirmation.",
+            when: "Use this comparison when helping customers decide delivery method priority or when contacts are experiencing delivery issues on one path.",
+            watch: "Contacts who are not enrolled in the app will not receive push notifications. SMS delivery depends on carrier routing and the contact's mobile number being current. Always recommend at least two delivery methods for redundancy.",
+            best: [
+              "Recommend SMS and Everbridge Mobile App push as complementary delivery methods rather than substitutes.",
+              "Advise customers to enroll contacts in the mobile app to take advantage of push, location, and image features.",
+              "Remind customers that SMS character limits apply and to use SmartPath or keep messages concise for SMS paths."
+            ],
+            talk: "SMS and mobile app push both deliver text-based notifications but serve different audiences. SMS covers all mobile numbers while push provides richer features for enrolled app users. Use both together for the best reach."
+          }
+        }
+      ]
+    }
+    ,
+      sender: {
+      general: [
+        {
+          id:"sender_info_intro",
+          label:"Sender Information",
+          type:"info",
+          info:{
+            what:"The Sender Information is used for notifications sent to email and phone delivery methods. Use these features to identify yourself as the message sender to your notification recipients. This allows you to obtain better confirmation rates. Click Save after configuring your Sender Information.",
+            when:"Use when configuring Notifications sender identification for email and phone delivery methods.",
+            watch:"After making changes, click Save to apply Sender Information for notifications sent to email and phone delivery methods.",
+            best:[
+              "Use Sender Information to identify your organization to recipients and support better confirmation rates.",
+              "Click Save after configuring your Sender Information."
+            ],
+            talk:"Sender Information identifies your organization to recipients for email and phone delivery methods, improving recognition and confirmation behavior."
+          }
+        },
+        {
+          id:"sender_email_display",
+          label:"Sender E-mail Display",
+          type:"info",
+          info:{
+            what:"Displays a name or email address your message recipients see in the From field when your email notification arrives in their email inboxes.",
+            when:"Use to identify the sender for email notifications and motivate recipients to open the email as soon as possible.",
+            watch:"Set the Sender E-mail Display to a value recipients recognize (for example, “Security Desk”, “City Police Department”, “Office of the President”, or an email address such as securitydesk@email.com).",
+            best:[
+              "Set the Sender E-mail Display to a value that motivates your recipients to open your email as soon as possible.",
+              "It is recommended you replace Sender E-mail Display with a phrase your contacts are familiar with (ex: “Company Alerting System”).",
+              "To set the Sender E-Mail Display, click Edit, type the identifier, and click Save."
+            ],
+            talk:"Sender E-mail Display controls what recipients see in the From field for email notifications. Use a familiar and recognizable sender name or address so recipients quickly identify the origin of the message."
+          }
+        },
+        {
+          id:"sender_caller_id_override",
+          label:"Sender Caller ID – Allow Sender Override",
+          type:"toggle",
+          defaultOn:true,
+          info:{
+            what:"The Allow Sender Override toggle on Sender Caller ID controls whether operators can change the outbound caller ID when composing a notification. When On, operators can select a different caller ID per send. When Off, the organization-configured default caller ID is used for all voice notifications.",
+            when:"Use when you want to enforce a consistent caller ID across all voice sends, or when operators need the flexibility to use a different number for specific incident types.",
+            watch:"If your organization has contacts in multiple countries, ensure a default caller ID is set for any country not explicitly listed. The default caller ID is used when no country-specific entry exists.",
+            best:[
+              "Configure at least one valid caller ID before enabling voice delivery for notifications.",
+              "Set a default caller ID that covers all countries your contacts are in.",
+              "Consider turning off Allow Sender Override to enforce a single recognizable number across all voice notifications."
+            ],
+            talk:"Allow Sender Override on Sender Caller ID lets operators choose a different outbound number per send. Locking it ensures every voice notification shows the same recognized caller ID to recipients."
+          }
+        },
+        {
+          id:"sender_caller_id",
+          label:"Sender Caller ID",
+          type:"info",
+          info:{
+            what:"Use this option for notifications sent to voice paths to display as the Caller ID when the recipient receives the call.",
+            when:"Use to identify your organization for voice notifications and improve answer and confirmation rates.",
+            watch:"Caller IDs should be valid phone numbers that can be called back if needed. Invalid numbers can be rejected by telephone service providers and result in your notification not reaching recipients. Enter the local number without the country code (Everbridge Suite adds the international codes automatically).",
+            best:[
+              "Use a number your contacts are familiar with so they can better identify where the message is coming from and save that number as a contact in their phone.",
+              "Use a valid, callable number. Invalid numbers (for example, 555-555-5555 or 123-456-7890) can be rejected by carriers.",
+              "If you add more than one Caller ID, choose a Default Caller ID. The Default is used when sending notifications to any country not listed."
+            ],
+            talk:"Sender Caller ID controls the number recipients see for voice notifications. Use a recognizable and valid number to improve recipient trust and call answer rates."
+          }
+        },
+        {
+          id:"sender_sms_id",
+          label:"Sender SMS ID",
+          type:"info",
+          info:{
+            what:"Use this option for notifications sent to SMS paths to display as the Sender SMS ID when the recipient receives the message. Custom Sender SMS IDs are only available for standard notifications without confirmation and need to be supported by the local carrier. Updating SMS IDs may impact Sender SMS ID settings for existing notification templates.",
+            when:"Use only for standard notifications without confirmation where the local carrier supports Custom Sender SMS IDs.",
+            watch:"Custom Sender SMS IDs are not supported by most local carriers.",
+            best:[
+              "Everbridge recommends not using this feature, as it is not supported by most local carriers.",
+              "If used, the SMS ID must be 3-11 characters, digits (0-9) cannot be the first character, and the dash character (-) is not allowed.",
+              "Select the country corresponding to the SMS ID, enter the ID, and click Save."
+            ],
+            talk:"Sender SMS ID controls what recipients see as the sender for SMS notifications where supported. Because carrier support is limited, this option is typically not used."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "sender_incidents_email",
+          label: "Sender E-mail Display (Incidents)",
+          type: "info",
+          info: {
+            what: "For Incident Communications, the Sender E-mail Display controls what recipients see in the From field for emails sent as part of an incident. This setting follows the same organization-level configuration as standard notifications, but operators can override it at the incident level when creating the notification.",
+            when: "Use when incident emails need to reflect a specific sender identity, such as a crisis team, security desk, or executive office, to drive faster open rates.",
+            watch: "If operators override the sender display at the incident level, ensure the value is recognizable and consistent with your organization's communication standards. Unfamiliar sender names can cause recipients to ignore or delay opening the message.",
+            best: [
+              "Set a default Sender E-mail Display that reflects your incident communication team (e.g., 'Emergency Management' or 'Security Operations').",
+              "Train operators to use recognizable sender names when overriding at the incident level.",
+              "Align sender display values to your organization's approved communication identity."
+            ],
+            talk: "Sender E-mail Display for incidents controls what recipients see in the From field. Use a familiar, recognizable name that motivates recipients to open the message quickly during an incident."
+          }
+        },
+        {
+          id: "sender_incidents_caller_id",
+          label: "Sender Caller ID (Incidents)",
+          type: "info",
+          info: {
+            what: "For Incident Communications, the Caller ID controls the phone number displayed to recipients when they receive a voice call as part of an incident. Using a recognizable and valid number improves answer rates and reduces the likelihood of the call being ignored or declined as a suspected spam call.",
+            when: "Use when incidents include a voice delivery path and you want recipients to immediately identify the call as coming from your organization.",
+            watch: "The Caller ID must be a valid, callable phone number. Invalid numbers (such as 555-555-5555) can be rejected by carriers and may prevent delivery. If multiple Caller IDs are configured, ensure a Default is set for countries not explicitly listed.",
+            best: [
+              "Use a main office or security desk number that recipients are likely to recognize and have saved in their contacts.",
+              "Test the Caller ID periodically to confirm it displays correctly across carrier networks.",
+              "If you have contacts in multiple countries, configure country-specific Caller IDs and set a Default for all others."
+            ],
+            talk: "Sender Caller ID for incidents controls what phone number recipients see when they receive a voice call. A familiar, valid number improves answer rates and recipient trust during time-sensitive situations."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "sender_mobile_push_identity",
+          label: "Sender Identity – Everbridge Mobile App Push",
+          type: "info",
+          info: {
+            what: "Push notifications delivered via the Everbridge Mobile App display the organization name as configured in your Everbridge account. Unlike email or voice, there is no separate sender name or caller ID field for push alerts — the organization name associated with the app instance is what contacts see.",
+            when: "Use this context when customers ask why the push notification sender looks different from their email or voice sender settings, or when setting expectations during onboarding.",
+            watch: "Ensure the organization name in Everbridge is set to a value contacts will recognize. If contacts have multiple organizations in the app, they will see the organization name to distinguish the source.",
+            best: [
+              "Confirm the organization name in Everbridge settings reflects what contacts will recognize in push notifications.",
+              "Educate contacts during app enrollment on what the push notification sender will look like.",
+              "Keep the organization display name consistent with other sender identities used in email and voice."
+            ],
+            talk: "For mobile app push notifications, the sender identity is tied to the organization name in Everbridge rather than a configurable email or caller ID. Make sure the organization name is recognizable to contacts."
+          }
+        }
+      ]
+    }
+    ,
+      delivery: {
+      general: [
+        {
+          id:"delivery_methods_intro",
+          label:"Delivery Methods",
+          type:"info",
+          info:{
+            what:"The Delivery Methods page under Settings > Organization > Notifications shows all configured delivery paths for the organization. Each method has a Sequence (delivery order), Default checkbox (whether it is included by default on new notifications), a Code (system path type), and a Prompt (the label contacts see). Methods can be reordered by drag-and-drop. The page also controls member self-service options: allowing members to turn delivery methods on/off and specify quiet periods, and allowing unsubscribe from Phone and/or Email.",
+            when:"Use when setting up, reviewing, or adjusting the delivery methods your organization uses for notifications. Also use when contacts report not receiving notifications on a specific path.",
+            watch:"Quiet periods configured by members will turn off delivery methods during the defined window — this can affect reach during an incident if a contact has set a quiet period. Ensure delivery method naming is clear so operators select the correct path when building notifications.",
+            best:[
+              "Configure at least two delivery methods to prevent a single point of failure.",
+              "Place text paths first in the sequence — Mobile Push Alert, SMS, and Email are quick methods that give contacts an instant written record.",
+              "Use meaningful custom Prompt names so operators and contacts can easily identify each delivery method.",
+              "Review the Default checkbox for each method — only methods checked as Default are automatically included on new notifications."
+            ],
+            talk:"Delivery Methods define the available paths for reaching contacts. The sequence and Default settings control which paths are attempted and in what order. Recommend at least two methods, text paths first, with clear Prompt names so operators pick the right path every time."
+          }
+        },
+        {
+          id:"delivery_allow_member_self_service",
+          label:"Allow Members to Manage Delivery Methods",
+          type:"info",
+          info:{
+            what:"The Allow Members to section on the Delivery Methods page includes two options: (1) Turn delivery methods on/off and specify quiet periods — members can self-manage which paths are active and set times when they should not be contacted. (2) Allow unsubscribe from Phone and/or Email — members can opt out of voice or email delivery when they receive a notification.",
+            when:"Use when your organization has a Member Portal enabled and wants to give contacts control over how and when they are reached.",
+            watch:"Allowing members to turn off delivery methods or set quiet periods can reduce reachability during an actual emergency if contacts have disabled paths or set broad quiet windows. Unsubscribe from Phone or Email permanently removes those paths from the contact record until re-enrolled.",
+            best:[
+              "Carefully consider whether member self-service is appropriate for your organization before enabling quiet periods or unsubscribe options.",
+              "If unsubscribe is enabled, have a re-enrollment process ready so contacts can opt back in.",
+              "Communicate to contacts that quiet periods and delivery method changes affect their reachability during real emergencies, not just routine messages."
+            ],
+            talk:"Member self-service delivery settings give contacts control over how they receive notifications. The tradeoff is reachability risk — contacts who disable paths or set quiet periods may miss emergency notifications. Enable these options intentionally and communicate the implications to your contact population."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "delivery_incidents_order",
+          label: "Delivery Order (Incidents)",
+          type: "info",
+          info: {
+            what: "In Incident Communications, delivery order controls the sequence in which delivery methods are attempted for contacts. The same delivery order options are available as in standard notifications: Organization Default, Account Default, Contact Preferred, and One-Time Custom. For incidents, operators can also override delivery order at the incident level.",
+            when: "Use when configuring incidents that require a specific delivery sequence different from the organization default, or when certain incident types warrant a different escalation path.",
+            watch: "If Contact Preferred is selected, delivery sequence depends on individual contact settings, which may vary widely across your audience. Organization Default provides the most consistent behavior across contacts.",
+            best: [
+              "Use Organization Default for most incident types to ensure consistent delivery sequencing.",
+              "Use One-Time Custom only when a specific incident requires a unique delivery sequence not covered by the organization default.",
+              "Validate delivery order during incident drills to confirm contacts are reached in the intended sequence."
+            ],
+            talk: "Delivery order for incidents works the same as standard notifications. Organization Default provides the most consistent behavior, while One-Time Custom allows per-incident flexibility when needed."
+          }
+        },
+        {
+          id: "delivery_incidents_paths",
+          label: "Delivery Methods – Incidents vs. Notifications",
+          type: "info",
+          info: {
+            what: "Incidents support the same delivery paths as standard notifications — SMS, Email, Voice, Everbridge Mobile App, and others — but Incident Communications also support additional interaction features like conference bridges, contact batching, escalation, and scenario-based multi-message workflows. Delivery method availability for incidents is controlled by the same organization-level delivery method configuration.",
+            when: "Use this context when customers ask about delivery method differences between the Notifications and Incidents modules, or when configuring a new incident type.",
+            watch: "Delivery methods must be enabled at the organization level before they are available in incident templates or launches. If a delivery method is missing from an incident, confirm it is enabled under Settings > Organization > Notifications > Delivery Methods.",
+            best: [
+              "Ensure all required delivery methods are enabled at the organization level before building incident templates.",
+              "Recommend at least two delivery methods for incidents to provide redundancy.",
+              "Use Everbridge Mobile App push as a primary path for incidents when contacts are enrolled, to leverage confirmation, location, and image features."
+            ],
+            talk: "Incidents use the same delivery methods as standard notifications, but add incident-specific features like conference bridges and contact batching. All delivery methods must be enabled at the organization level first."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "delivery_mobile_app_path",
+          label: "Everbridge Mobile App as a Delivery Method",
+          type: "info",
+          info: {
+            what: "The Everbridge Mobile App is configured as a dedicated delivery method in the Delivery Methods settings. When enabled, it appears as an option when building notifications and incidents. It delivers push notifications to enrolled contacts and supports confirmation, location requests, image requests, and additional information collection.",
+            when: "Use when your organization has contacts enrolled in the Everbridge Mobile App and wants to take advantage of push delivery and interactive features.",
+            watch: "Push delivery only reaches contacts who have the app installed with notifications enabled. Always pair Mobile App with at least one other delivery method (e.g., SMS or Email) to ensure contacts not enrolled in the app are still reached.",
+            best: [
+              "Enable the Everbridge Mobile App delivery method and place it first or second in your organization's default delivery order.",
+              "Pair Mobile App push with SMS so contacts not enrolled in the app still receive the notification via text.",
+              "Encourage contact enrollment in the app as part of your notification program to maximize push delivery coverage."
+            ],
+            talk: "The Everbridge Mobile App delivery method enables push notifications for enrolled contacts and adds interactive features. Always pair it with SMS or email to cover contacts who are not enrolled."
+          }
+        }
+      ]
+    }
+    ,
+      throttle: {
+      general: [
+        {
+          id:"broadcast_throttling_intro",
+          label:"Broadcast Throttling",
+          type:"info",
+          info:{
+            what:"When you start a notification, Everbridge tries to deliver the message as quickly as possible. If you are sending phone calls, it is possible the system receiving the calls cannot handle all the phone calls simultaneously (for example, a PBX phone system that can only accept a limited number of calls at a time). Broadcast Throttling helps manage call volume to avoid overloading the receiving system.",
+            when:"Use when sending phone calls to business phones or environments with PBX/switchboard limitations, especially for larger distributions.",
+            watch:"When you make changes to preferences, they apply to new notifications. They do not affect any templates or scheduled messages you have already configured.",
+            best:[
+              "Proactively setting up throttling rules is recommended for larger organizations sending notifications to Business Phones to ensure the organization’s switchboard is not overloaded by incoming Everbridge calls when a notification is sent.",
+              "If Apply to all notifications is selected but Require on all notifications is cleared, throttling rules are applied by default (senders can turn them off).",
+              "If Require on all notifications is selected, throttling rules are applied by default and the notification sender cannot turn them off."
+            ],
+            talk:"Broadcast Throttling helps pace outbound phone calls so recipient PBX/switchboard systems are not overloaded while still delivering messages quickly."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id:"throttle_incidents_apply",
+          label:"Broadcast Throttling – Incidents",
+          type:"info",
+          info:{
+            what:"Broadcast Throttling applies to Incident Communications just as it does to standard notifications. When an Incident includes a voice delivery path to Business Phones or PBX systems, throttling rules control the rate of outbound calls to prevent overloading the receiving phone system. Throttle rules can be set to apply by default, required for all incidents, or left optional for operators to enable per send.",
+            when:"Use when customers have Incident templates that include voice delivery to large groups, or when they report that their PBX or switchboard gets overwhelmed during an incident send.",
+            watch:"Throttling slows voice delivery to prevent system overload but does not affect SMS, Email, or Mobile App paths. Changes to throttling preferences apply only to new notifications and do not affect pre-configured templates or scheduled messages.",
+            best:[
+              "For larger organizations sending Incident voice notifications to Business Phones, proactively configure throttling rules before an incident occurs.",
+              "Set Require on all notifications if your organization has a PBX limitation that should never be exceeded regardless of operator preference.",
+              "Test throttling behavior during a drill to validate call pacing and ensure all contacts are reached within the Broadcast Duration window."
+            ],
+            talk:"Broadcast Throttling for incidents controls voice call pacing to PBX and switchboard systems. For customers with large voice distributions to business phones, proactively setting throttling rules prevents switchboard overload during a live incident."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id:"throttle_mobile_not_applicable",
+          label:"Broadcast Throttling – Mobile App",
+          type:"info",
+          info:{
+            what:"Broadcast Throttling applies exclusively to voice (phone) delivery paths and is not applicable to Everbridge Mobile App push notifications. Push alerts are delivered over data networks and are not subject to PBX or switchboard capacity constraints, so no throttling configuration is needed for the mobile app path.",
+            when:"Use this context when a customer asks whether throttling affects their mobile app push delivery, or when troubleshooting push delivery timing during a high-volume send.",
+            watch:"If push notification delivery appears slower than expected during a large send, the cause is typically device-level factors (data connectivity, battery optimization, Do Not Disturb) rather than throttling. Throttling settings will have no effect on push delivery speed.",
+            best:[
+              "Reassure customers that push notifications are not throttled and will be delivered as fast as the data network and device allow.",
+              "If push delivery timing is a concern, recommend ensuring contacts have notifications enabled and the app is not being battery-optimized by the device.",
+              "Pair the mobile app delivery path with SMS as a redundant channel to cover contacts with connectivity issues."
+            ],
+            talk:"Broadcast Throttling only affects voice paths — it has no impact on Everbridge Mobile App push delivery. Push notifications are sent over data networks and are not subject to PBX or switchboard limits."
+          }
+        }
+      ]
+    }
+    ,
+      bridges: {
+      general: [
+        {
+          id:"conference_bridges_intro",
+          label:"Conference Bridges",
+          type:"info",
+          info:{
+            what:"In a Conference notification, the message is to join a conference call. This could be an emergency where contacts need to discuss the situation immediately. Or, it might be a convenient way to pull everyone together for the weekly status meeting. You can use provided conference bridges for your Conference notifications, or you can define your custom Conference bridges. Additionally, you can create your own conference bridges that do not use access codes.",
+            when:"Use when you need recipients to join a conference call as part of a notification workflow.",
+            watch:"Ensure bridge details (dial-in number, access codes, and instructions) are accurate and available for operators when needed.",
+            best:[
+              "It is recommended you create a template for Conference Bridge so you have it ready to go when needed.",
+              "Validate conference bridge details periodically so numbers/codes remain current."
+            ],
+            talk:"Conference Bridges allow notifications to direct recipients to a conference call. Pre-configure and template conference notifications so operators can launch quickly when coordination is needed."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id:"bridges_incidents_usage",
+          label:"Conference Bridges – Incident Communications",
+          type:"info",
+          info:{
+            what:"Conference notifications are most commonly used within Incident Communications, where bringing responders together immediately is critical. When launching a Conference Incident, the message directs contacts to dial in to a conference bridge. Everbridge supports provided conference bridges, custom-defined bridges, and bridges without access codes. Up to 96 contacts are supported on an Everbridge Conference Bridge, and up to 250 on a Smart or Custom Conference Bridge.",
+            when:"Use when helping customers set up incident response workflows that require immediate voice coordination among a responder team, crisis management group, or leadership.",
+            watch:"Conference notifications count against usage like any other notification. Ensure the bridge details (dial-in number, access code) are accurate and current in the template. If the bridge number or code changes, all templates referencing it must be updated.",
+            best:[
+              "Create a pre-built Incident template for Conference Bridge notifications so operators can launch immediately without having to look up bridge details during an incident.",
+              "Validate bridge details periodically — dial-in numbers and access codes that change without template updates will cause failed joins.",
+              "Use Smart Conference Bridge for larger incident response teams requiring more than 96 participants.",
+              "Consider creating separate Conference templates for leadership, operations, and IT teams so the right audience is targeted for each incident type."
+            ],
+            talk:"Conference Bridges work best within Incident Communications where you need to pull responders together fast. The key is having a pre-built template ready so operators just launch and go without hunting for bridge details during a live incident."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id:"bridges_mobile_app",
+          label:"Conference Bridge Notifications – Mobile App Experience",
+          type:"info",
+          info:{
+            what:"When a Conference notification is sent, Everbridge Mobile App users receive a push notification prompting them to join the conference call. The push message includes the bridge dial-in information and any instructions included in the message body. Recipients can tap the notification to view the full details and initiate the call from their device.",
+            when:"Use when customers want to understand how Conference notifications are received on mobile devices, or when contacts report they are not receiving the call-in details.",
+            watch:"The mobile app push delivers the conference details as a text push notification — it does not auto-dial the bridge. Contacts must tap the notification and manually dial in. Ensure the message body clearly includes the dial-in number and access code so contacts can join without hunting for the information.",
+            best:[
+              "Include the conference bridge dial-in number and access code directly in the SMS and Mobile App message body so contacts have everything they need in the notification.",
+              "Use Custom Messages per delivery path to write a mobile-optimized version of the conference invite that is concise and action-ready.",
+              "Encourage contacts to keep the Everbridge Mobile App installed and notifications enabled so they receive the conference push alert immediately."
+            ],
+            talk:"Mobile App users receive a push notification for conference calls with the bridge details in the message. The app does not auto-dial — contacts tap the notification and manually join. Make sure the message body is complete with dial-in info so there is no friction at join time."
+          }
+        }
+      ]
+    }
+    ,
+      phone: {
+      general: [
+        {
+          id:"phone_enable_quick_confirmation",
+          label:"Enable Quick Confirmation",
+          type:"toggle",
+          defaultOn:false,
+          info:{
+            what:"Quick Confirmation simplifies the voice confirmation experience for recipients. When enabled, recipients can confirm receipt of a voice notification by pressing any key on their phone rather than a specific designated key. This reduces friction for recipients who may miss or forget the specific confirmation key prompted in the message.",
+            when:"Use when voice confirmation rates are low and you suspect recipients are not pressing the correct key to confirm. Quick Confirmation can improve confirmation rates for less tech-savvy contact populations.",
+            watch:"Quick Confirmation is off by default. When enabled, any key press is accepted as confirmation — this means accidental key presses will also register as a confirmation. Review confirmation reporting after enabling to assess impact on accuracy.",
+            best:[
+              "Consider enabling Quick Confirmation if your voice confirmation rates are consistently low.",
+              "Test Quick Confirmation during a drill to confirm the experience is intuitive for your contact population.",
+              "Review confirmation reports after enabling to ensure accidental confirmations are not skewing your data."
+            ],
+            talk:"Quick Confirmation lets recipients confirm a voice notification by pressing any key instead of a specific one. It can improve confirmation rates for recipients who miss the confirmation prompt, but any key press counts — including accidental ones."
+          }
+        },
+        {
+          id:"phone_non_priority_greeting",
+          label:"Non-Priority Greeting",
+          type:"info",
+          info:{
+            what:"The Non-Priority Greeting is the audio file played before non-urgent voice notifications. Three recording options are available: Use Everbridge recorder (record directly in the portal), Use a telephone (call in to record), or Upload a file. If no custom greeting is configured, the Everbridge default greeting is used. The greeting plays before the notification message body.",
+            when:"Use when configuring the voice greeting for standard, non-urgent notifications such as routine alerts, wellness checks, or informational messages.",
+            watch:"If no custom Non-Priority Greeting is recorded, the Everbridge default greeting plays — it does not include your organization name and may cause contacts to hang up thinking the call is spam. Always record a custom greeting.",
+            best:[
+              "Record a custom Non-Priority Greeting that starts with your organization name (e.g., This is Acme Corp. You have an important message.).",
+              "Keep the greeting to 2 to 3 seconds — enough to identify the organization without delaying the message.",
+              "Use Upload a file for professionally recorded greetings that match your organization branding standards."
+            ],
+            talk:"The Non-Priority Greeting plays before every standard voice notification. Always record a custom greeting that starts with your organization name — the default Everbridge greeting does not identify who is calling and increases the likelihood of hang-ups."
+          }
+        },
+        {
+          id:"phone_priority_greeting",
+          label:"Priority Greeting",
+          type:"info",
+          info:{
+            what:"The Priority Greeting is the audio file played before urgent or high-priority voice notifications, including those flagged as Imminent Threat to Life. The same three recording options are available: Everbridge recorder, telephone, or file upload. A separate Priority Greeting allows organizations to use a more urgent tone or distinct identifier for critical sends.",
+            when:"Use when configuring the voice greeting for urgent, high-priority notifications such as active threats, evacuations, severe weather, or life safety events.",
+            watch:"If the Priority Greeting sounds identical to the Non-Priority Greeting, contacts may not immediately recognize the urgency of the call. Consider using a distinct tone or opening phrase for priority greetings to signal urgency.",
+            best:[
+              "Record a Priority Greeting that is distinct from the Non-Priority Greeting to signal urgency to recipients.",
+              "Start the Priority Greeting with the organization name followed by an urgency cue (e.g., Acme Corp — Urgent Alert.).",
+              "Test both greetings during drills to confirm they play correctly and recipients can distinguish between priority and non-priority calls."
+            ],
+            talk:"The Priority Greeting plays before high-urgency voice notifications. Record it separately from the Non-Priority Greeting and make it audibly distinct — a different tone or opening phrase helps contacts immediately recognize the call is urgent."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id:"phone_incidents_greeting",
+          label:"Voice Greeting – Incident Communications",
+          type:"info",
+          info:{
+            what:"Voice greetings play automatically before the message is delivered on voice calls, including those sent as part of Incident Communications. The same organization-level greeting configuration (Priority and Non-Priority) applies to Incident voice sends. Since incidents are often urgent and high-stakes, a clear, branded greeting is especially important to prevent contacts from hanging up thinking the call is spam.",
+            when:"Use when customers are configuring voice delivery for Incident templates, or when contacts report hanging up on incident voice calls because they did not recognize the caller.",
+            watch:"If no custom greeting is recorded, the Everbridge default greeting is used. The default greeting does not include the organization name, which increases the likelihood of contacts ignoring or hanging up on the call. For incident use cases, a branded greeting is particularly critical.",
+            best:[
+              "Record both Priority and Non-Priority custom greetings and start each with the organization name (e.g., Acme Corp Emergency Notification System).",
+              "Keep the greeting to 2 to 3 seconds — long enough to identify the organization, short enough not to delay the actual incident message.",
+              "Test the voice greeting as part of incident drills to confirm it plays correctly and contacts recognize it.",
+              "Use the Priority greeting for Incident voice sends marked as high priority or Imminent Threat to Life."
+            ],
+            talk:"Voice greetings are critical for incidents because contacts are more likely to hang up during a high-urgency call if they do not immediately recognize the caller. A short, branded greeting starting with the company name significantly improves answer rates during incidents."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id:"phone_mobile_voice_vs_push",
+          label:"Voice Greeting vs. Mobile App Push – Delivery Consideration",
+          type:"info",
+          info:{
+            what:"Voice greetings only apply to voice (phone) delivery paths and have no equivalent in Everbridge Mobile App push notifications. Push notifications display the message text immediately without an audio greeting. For customers who rely on voice delivery as a primary or backup path, the voice greeting is the first impression — for mobile app users, the push notification title and first line of the message body serve that same role.",
+            when:"Use when advising customers on how to optimize the recipient experience across voice and mobile app delivery paths, or when contacts report confusion about the origin of calls vs. push alerts.",
+            watch:"Because push notifications surface the message text directly rather than an audio intro, the first line of the push message body is especially important for identification. Ensure push message bodies open with context about who is sending the message and why.",
+            best:[
+              "For push notifications, treat the first sentence of the message body as the equivalent of the voice greeting — open with the organization name or team name to establish trust.",
+              "Use Custom Messages per delivery path to write a push-optimized message that opens with sender context and a clear call to action.",
+              "Maintain both a recorded voice greeting and a well-crafted push message opener so contacts recognize the notification regardless of delivery path."
+            ],
+            talk:"Voice greetings and push notifications serve the same trust-building role but work differently. For voice, a 2 to 3 second branded greeting prevents hang-ups. For mobile push, the opening line of the message body does the same job — it should immediately tell the contact who is sending the message and what they need to know."
+          }
+        }
+      ]
+    }
+    ,
+      email: {
+      general: [
+        {
+          id:"email_2step_confirmation",
+          label:"Enable 2-Step Email Confirmation",
+          type:"toggle",
+          defaultOn:false,
+          info:{
+            what:"When enabled, 2-Step Email Confirmation adds a second confirmation step for recipients who confirm via email. After clicking the confirmation link in the email, recipients are directed to a landing page where they must take a second action to confirm. This reduces false confirmations from email security scanners or automated link-following tools that click links without human intent.",
+            when:"Use when your organization relies heavily on email confirmation for accountability and you are seeing high confirmation rates that seem inconsistent with actual recipient engagement — a common sign of automated link scanning.",
+            watch:"2-Step Email Confirmation adds friction to the confirmation process. Recipients who are less tech-savvy or on mobile devices may abandon the second step, which will lower reported confirmation rates even though they received and opened the message.",
+            best:[
+              "Enable 2-Step Email Confirmation if your organization uses email confirmation for compliance or accountability purposes and you suspect automated scanners are inflating confirmation counts.",
+              "Test the 2-step confirmation experience from a recipient perspective before enabling to ensure the landing page is clear and easy to complete.",
+              "Monitor confirmation rates before and after enabling to assess the impact on genuine recipient confirmations."
+            ],
+            talk:"2-Step Email Confirmation prevents email security scanners from auto-confirming notifications by requiring a second human action after clicking the confirmation link. It improves confirmation data accuracy but adds friction — test the recipient experience before enabling."
+          }
+        },
+        {
+          id:"email_header_footer",
+          label:"Email – Header & Footer",
+          type:"info",
+          info:{
+            what:"The Email Options page contains two rich text editors: EMAIL – HEADER and EMAIL – FOOTER. The header supports up to 2500 characters and is inserted at the top of every email notification. The footer supports custom or system unsubscribe options — System Unsubscribe adds a standard Everbridge unsubscribe link; Custom Unsubscribe lets you define your own unsubscribe text. Both header and footer are injected automatically into all email notifications and are not visible or editable by operators at send time.",
+            when:"Use when standardizing branding, legal disclaimers, logos, and contact information across all outbound email notifications.",
+            watch:"The header and footer are injected automatically — operators should not add a separate header or footer in email templates or they will appear twice. The System Unsubscribe preview is always shown in US English; the actual unsubscribe text in the delivered email reflects the notification language. Custom header and footer rendering may vary across email clients — test in Outlook, Gmail, and mobile before going live.",
+            best:[
+              "Configure the Email Header with your organization logo, a brief identifier (e.g., Acme Corp Notification System), and a contact number or email for questions.",
+              "Use System Unsubscribe unless your organization has a specific unsubscribe process that requires custom text.",
+              "Do not include a header or footer inside email notification templates — the org-level header and footer are added automatically.",
+              "Test rendering in common email clients before finalizing — formatting that looks correct in the editor may render differently in Outlook or on mobile."
+            ],
+            talk:"The Email Header and Footer are configured once and automatically applied to every email notification. The header supports up to 2500 characters — use it for branding, logo, and contact info. Choose System Unsubscribe unless you need a custom opt-out process. Remind customers not to add headers or footers inside their templates or they will duplicate."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id:"email_incidents_header_footer",
+          label:"Email Header & Footer – Incident Communications",
+          type:"info",
+          info:{
+            what:"The custom Email Header and Footer configured at the organization level applies automatically to all email notifications, including those sent via Incident Communications. Operators do not see or control the header and footer during incident launch — it is inserted automatically by Everbridge. This means the branding, legal disclaimer, and contact information configured in Settings are always present on incident emails.",
+            when:"Use when reviewing an organization's incident email presentation, or when customers ask why their incident emails look different from what they composed in the template.",
+            watch:"Because the header and footer are injected automatically, operators should not include a separate header or footer in their Incident email templates — doing so will result in duplicate branding content. The System Unsubscribe preview is always shown in US English regardless of the notification language setting.",
+            best:[
+              "Advise customers not to manually add a header or footer in Incident email templates since the org-level header and footer are inserted automatically.",
+              "Recommend including a company logo, escalation contact number or email, and a legal disclaimer in the organization email header and footer.",
+              "Review the header and footer rendering in common email clients (Outlook, Gmail, mobile) to validate display consistency before relying on it in a live incident."
+            ],
+            talk:"The org-level email header and footer automatically wrap every Incident email send. Operators should not add their own header or footer inside templates — it will duplicate. The configured header and footer are the organization branding layer that contacts always see, so make sure it includes a logo, contact info, and any required legal text."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id:"email_mobile_push_vs_email",
+          label:"Email Header & Footer vs. Mobile App Push Branding",
+          type:"info",
+          info:{
+            what:"Email Header and Footer settings apply only to email delivery paths and have no equivalent in Everbridge Mobile App push notifications. Push notifications display only the message text without any injected branding wrapper. For customers who send to both email and push paths, the email branding experience (with logo and footer) will differ from the push experience (plain message text only).",
+            when:"Use when customers ask why their push notifications do not show the company logo or footer that appears on their email notifications, or when advising on delivery path branding strategy.",
+            watch:"Push notifications do not support HTML formatting, logos, or injected footers — they are plain text only. Any rich formatting, legal disclaimers, or contact details added via the email header and footer will not appear on push. Ensure critical information like escalation contacts is also included in the push message body if needed.",
+            best:[
+              "Remind customers that push notifications are plain text — include any essential branding or contact context directly in the push message body using Custom Messages per delivery path.",
+              "For customers who rely on push as a primary delivery method, recommend using the organization name in the message body opener as a substitute for the visual branding provided by the email header.",
+              "Use Custom Messages per delivery path to tailor the email version (with rich HTML) and the push version (plain text with inline context) separately."
+            ],
+            talk:"Email header and footer branding is email-only — push notifications are plain text and do not inherit any of that formatting. For customers who care about consistent branding across delivery paths, the push message body needs to carry the identification context that the email header does automatically."
+          }
+        }
+      ]
+    }
+    ,
+      integrations: {
+      general: [
+        {
+          id: "integrations_intro",
+          label: "Integrations",
+          type: "info",
+          info: {
+            what: "The Integrations page under Settings > Notifications allows organizations to connect Everbridge with third-party systems that can trigger or receive notifications. Integrations extend Everbridge beyond manual sends by enabling automated notification workflows driven by external platforms such as IT monitoring tools, ITSM systems, physical security platforms, and weather alerting services.",
+            when: "Use when a customer wants to automate notification triggers from an external system, or when reviewing whether the customer is taking full advantage of available integrations to reduce manual operator effort.",
+            watch: "Integration availability depends on the customer's Everbridge contract and enabled modules. Not all integrations are available to all customers. Confirm which integrations are included before recommending a specific connection.",
+            best: [
+              "Review the Integrations page with customers during QBRs or CARES Checks to identify automation opportunities that reduce manual send effort.",
+              "Common high-value integrations include IT alerting (PagerDuty, ServiceNow), physical security (Lenel, Genetec), and weather alerting (DTN, Weather Decision Technologies).",
+              "Refer customers to the Everbridge support documentation or their account team for integration setup guides specific to their contracted modules."
+            ],
+            talk: "The Integrations page is where customers connect Everbridge to external systems that can automatically trigger notifications. It is a great conversation to have during a CARES Check — most customers are not using all available integrations and there is often an opportunity to reduce manual operator effort significantly."
+          }
+        },
+        {
+          id: "integrations_rest_api",
+          label: "REST API Integration",
+          type: "info",
+          info: {
+            what: "Everbridge provides a REST API that allows external systems to programmatically trigger notifications, manage contacts, and retrieve reports. API-based integration is the most flexible method for connecting Everbridge to custom applications, internal tools, or platforms not covered by pre-built connectors.",
+            when: "Use when a customer has an IT or development team that wants to trigger notifications programmatically from a custom application, SIEM, monitoring tool, or other internal system.",
+            watch: "REST API usage requires an API user to be configured in Everbridge with appropriate permissions. API calls consume notification credits the same as manual sends. Customers should be aware of rate limits and error handling requirements in their integration.",
+            best: [
+              "Direct customers to the Everbridge Developer Portal (developers.everbridge.net) for API documentation and authentication guidance.",
+              "Recommend customers create a dedicated API user account with only the permissions required for the integration, rather than using an admin account.",
+              "Encourage customers to test API integrations thoroughly in a sandbox or test organization before going live in production."
+            ],
+            talk: "The Everbridge REST API lets external systems trigger notifications and manage contacts programmatically. For customers with development resources, it is the most flexible integration path. Point them to the Everbridge Developer Portal for full API documentation."
+          }
+        },
+        {
+          id: "integrations_sftp",
+          label: "SFTP Contact Sync",
+          type: "info",
+          info: {
+            what: "SFTP (Secure File Transfer Protocol) integration allows organizations to automate contact data uploads to Everbridge by placing formatted CSV files on a designated SFTP server. Everbridge processes the files on a scheduled basis, keeping the contact database current without manual uploads. SFTP is the recommended method for organizations with large or frequently changing contact populations.",
+            when: "Use when a customer is manually uploading contact files and would benefit from automation, or when contact data is managed in an HR system, Active Directory, or other directory that can export to CSV.",
+            watch: "SFTP files must follow the Everbridge CSV format specification exactly. Formatting errors will cause upload failures or contact data corruption. Customers should monitor SFTP upload results and set up error notifications to catch failures promptly.",
+            best: [
+              "Recommend SFTP for any customer with more than a few hundred contacts or with contacts that change frequently.",
+              "Direct customers to the SFTP Access Guide and FAQ in the Everbridge Support Center for setup instructions.",
+              "Encourage customers to monitor upload results regularly and configure error alerts so data issues are caught before they affect a live notification."
+            ],
+            talk: "SFTP is the recommended method for automating contact uploads. It is far more reliable than manual uploads for larger or frequently changing contact populations. The Everbridge Support Center has a full SFTP Access Guide to walk customers through setup."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "integrations_incidents_webhooks",
+          label: "Integrations and Incident Automation",
+          type: "info",
+          info: {
+            what: "Integrations can be used to automatically trigger Incident Communications based on conditions detected in external systems. For example, a physical security platform detecting a door forced open can trigger an Incident notification, or an IT monitoring tool detecting a critical system failure can launch a pre-built Incident template — all without manual operator intervention.",
+            when: "Use when a customer wants to automate Incident launches based on external triggers, reducing the time between event detection and notification send.",
+            watch: "Automated incident triggers require careful template and recipient configuration to ensure the right message reaches the right audience every time. Poorly configured automated incidents can result in premature or incorrect notifications being sent without operator review.",
+            best: [
+              "Recommend enabling the Incident Notification Review Step when using automated triggers so operators can validate before send, unless speed is the absolute priority.",
+              "Work with the customer to define clear trigger criteria for automated incidents — overly broad triggers can cause alert fatigue.",
+              "Test automated incident workflows thoroughly before going live to confirm the trigger, template, recipients, and delivery paths all behave as expected."
+            ],
+            talk: "Integrations that auto-trigger Incidents are powerful but require careful setup. The right template, recipients, and delivery path need to be pre-configured so the automated send is accurate. Recommend keeping the Incident Review Step enabled initially so operators stay in the loop until confidence in the automation is established."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "integrations_mobile_mdm",
+          label: "Mobile Device Management (MDM) and App Deployment",
+          type: "info",
+          info: {
+            what: "Organizations with Mobile Device Management (MDM) platforms such as Microsoft Intune, Jamf, or VMware Workspace ONE can deploy and configure the Everbridge Mobile App to managed devices at scale. MDM deployment ensures the app is installed, notifications are enabled, and — in some configurations — the app is pre-authenticated for contacts without requiring individual enrollment steps.",
+            when: "Use when a customer has a large mobile device population and wants to ensure consistent Everbridge Mobile App deployment and enrollment without relying on individual contacts to install and configure the app themselves.",
+            watch: "MDM deployment configuration varies by platform. Customers should work with their MDM administrator and Everbridge support to confirm the correct configuration profile for their environment. Not all MDM platforms support the same level of pre-configuration for the Everbridge app.",
+            best: [
+              "Recommend MDM deployment to any customer with a managed mobile device fleet to ensure complete and consistent app enrollment.",
+              "Encourage customers to confirm notification permissions are enforced through MDM policy so contacts cannot accidentally disable Everbridge push notifications.",
+              "Direct customers to the Everbridge Support Center or their CSM for MDM deployment guidance specific to their platform."
+            ],
+            talk: "For customers with managed devices, MDM deployment of the Everbridge Mobile App removes the friction of individual enrollment and ensures consistent push notification permissions across the fleet. It is a significant driver of mobile app adoption and push delivery reliability."
+          }
+        }
+      ]
+    }
+    ,
+      mobileapp: {
+      general: [
+        {
+          id: "my_mobile_app_intro",
+          label: "My Mobile App",
+          type: "info",
+          info: {
+            what: "The My Mobile App page under Settings > Notifications provides configuration options for the Everbridge Mobile App as it relates to your organization. This includes settings for how the app is branded, how contacts enroll, and how push notifications are configured for your organization's app instance. It is distinct from the Default Options Everbridge Mobile App tab, which controls per-notification mobile app behavior.",
+            when: "Use when onboarding a new customer to the Everbridge Mobile App, reviewing app enrollment and branding configuration, or troubleshooting mobile app delivery issues.",
+            watch: "My Mobile App settings affect the app experience for all contacts enrolled in your organization. Changes to branding or enrollment settings should be communicated to contacts to avoid confusion.",
+            best: [
+              "Review My Mobile App settings during onboarding to ensure branding, enrollment, and push configuration are set up before encouraging contacts to download the app.",
+              "Confirm the organization's app enrollment link is shared with contacts through onboarding communications or the Member Portal.",
+              "Revisit My Mobile App settings after any Everbridge platform upgrade to confirm settings are still configured as expected."
+            ],
+            talk: "My Mobile App is where the Everbridge Mobile App is configured at the organization level — branding, enrollment, and push settings. It should be one of the first pages reviewed during onboarding so the app is ready before contacts are asked to enroll."
+          }
+        },
+        {
+          id: "my_mobile_app_enrollment",
+          label: "Contact Enrollment and App Download",
+          type: "info",
+          info: {
+            what: "Contacts enroll in the Everbridge Mobile App by downloading it from the App Store (iOS) or Google Play (Android) and registering with their organization credentials or enrollment code. The My Mobile App page provides the enrollment information and deep links that can be shared with contacts. Organizations can also use the Member Portal or SFTP to pre-enroll contacts.",
+            when: "Use when customers are launching a new mobile app program, experiencing low enrollment rates, or asking how to get contacts onto the app.",
+            watch: "Enrollment rates directly affect push notification delivery coverage. Low enrollment means a significant portion of contacts will not receive push alerts. Monitor enrollment by reviewing the number of contacts with Mobile App delivery paths populated in their contact records.",
+            best: [
+              "Share the app enrollment link with contacts through multiple channels — email, intranet, Member Portal, and direct manager communication.",
+              "Run an enrollment campaign before the app is needed in a real emergency, not during one.",
+              "Track enrollment progress by running a contact data report filtered on the Mobile App delivery path to see what percentage of contacts are enrolled.",
+              "For organizations with MDM, use managed app deployment to eliminate the individual enrollment step."
+            ],
+            talk: "Mobile app enrollment is often the biggest barrier to push delivery coverage. Recommend customers run an enrollment campaign well before the app is needed operationally — sharing the download link through multiple channels and tracking enrollment via contact data reports."
+          }
+        },
+        {
+          id: "my_mobile_app_push_config",
+          label: "Push Notification Configuration",
+          type: "info",
+          info: {
+            what: "Push notification delivery from Everbridge to the mobile app relies on Apple Push Notification Service (APNs) for iOS and Firebase Cloud Messaging (FCM) for Android. Everbridge manages the push delivery infrastructure, but organizations should be aware that device-level settings — notification permissions, Do Not Disturb, battery optimization, and data connectivity — all affect whether a push notification is delivered and displayed.",
+            when: "Use when troubleshooting push notification delivery failures, or when educating contacts and operators on factors that can affect push delivery reliability.",
+            watch: "Push notifications are not guaranteed delivery — they are subject to device availability, network connectivity, and OS-level controls. For critical notifications, always pair push with at least one additional delivery path such as SMS or voice.",
+            best: [
+              "Always pair Everbridge Mobile App push with SMS as a redundant delivery path to cover contacts with connectivity issues or disabled notifications.",
+              "Advise contacts to keep notifications enabled for the Everbridge app and to exclude it from battery optimization settings.",
+              "During onboarding, walk contacts through enabling notifications for the Everbridge app on both iOS and Android to prevent delivery gaps from the start."
+            ],
+            talk: "Push delivery is fast and rich when it works, but it depends on device permissions, connectivity, and OS settings the organization cannot fully control. Always pair push with SMS so contacts are reached even if push fails. Advise contacts to keep app notifications on and exclude Everbridge from battery optimization."
+          }
+        }
+      ],
+      incidents: [
+        {
+          id: "my_mobile_app_incidents",
+          label: "Mobile App in Incident Workflows",
+          type: "info",
+          info: {
+            what: "The Everbridge Mobile App supports rich incident response features beyond push delivery, including Incident Chat (real-time coordination among responders), location sharing, image submission, and additional information requests. These features are configured at the notification level but rely on the My Mobile App and Default Options settings to be properly enabled at the org level first.",
+            when: "Use when helping customers configure or improve incident response workflows that leverage the mobile app for real-time coordination and situational awareness.",
+            watch: "Incident Chat, location sharing, and image requests all require contacts to be enrolled in the Everbridge Mobile App and have granted the necessary device permissions (location, camera). Contacts not enrolled in the app will not be able to participate in these features.",
+            best: [
+              "Review Default Options > Incidents and Default Options > Everbridge Mobile App settings together when configuring mobile-enabled incident workflows.",
+              "Confirm Incident Chat is enabled at the org level before building incident templates that use it.",
+              "Test location sharing and image request features during a drill to confirm permissions are granted and data is returned correctly in the notification report."
+            ],
+            talk: "The Everbridge Mobile App unlocks powerful incident coordination features like Incident Chat and location sharing — but they only work for enrolled contacts with the right device permissions. Confirm org-level settings and run a drill to validate the full workflow before depending on these features in a real incident."
+          }
+        }
+      ],
+      mobile: [
+        {
+          id: "my_mobile_app_ema_tab",
+          label: "My Mobile App – App Settings Overview",
+          type: "info",
+          info: {
+            what: "The My Mobile App section and the Default Options > Everbridge Mobile App tab work together to control the full mobile app experience. My Mobile App handles org-level configuration (branding, enrollment, push infrastructure), while Default Options > Everbridge Mobile App handles per-notification behavior (Message Sharing, Secure Push). Both should be reviewed together when setting up or auditing the mobile app program.",
+            when: "Use during onboarding, CARES Checks, or mobile app adoption reviews to ensure all org-level and notification-level mobile settings are configured correctly and aligned.",
+            watch: "Settings in My Mobile App apply globally to the app experience for all contacts. Settings in Default Options > Everbridge Mobile App apply as defaults to new notifications and can often be overridden per send. Make sure customers understand which settings are global vs. per-notification.",
+            best: [
+              "During a CARES Check, review both My Mobile App and Default Options > Everbridge Mobile App together to get the full picture of the mobile app configuration.",
+              "Confirm Message Sharing and Secure Push settings in Default Options align to the organization's communication policies.",
+              "Document the current mobile app enrollment count and set a target enrollment rate as a success metric for the mobile app program."
+            ],
+            talk: "My Mobile App and the Default Options mobile tab work as a pair — one sets the org-level foundation, the other controls how push notifications behave per send. Review both together during a CARES Check to make sure the mobile program is fully configured and contact enrollment is on track."
+          }
+        }
+      ]
+    }
+
+    };
+
+    // ============
+    // UI Rendering
+    // ============
+    const contentEl = document.getElementById("content");
+    const searchEl = document.getElementById("search");
+    const resetEl = document.getElementById("reset");
+
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("close");
+
+    const mTitle = document.getElementById("mTitle");
+    const mMeta = document.getElementById("mMeta");
+    const mWhat = document.getElementById("mWhat");
+    const mBest = document.getElementById("mBest");
+    const mWhen = document.getElementById("mWhen");
+    const mWatch = document.getElementById("mWatch");
+    const mTalk = document.getElementById("mTalk");
+
+    const copyTalkBtn = document.getElementById("copyTalk");
+    const copyBestBtn = document.getElementById("copyBest");
+    const copyAllBtn = document.getElementById("copyAll");
+
+    const toast = document.getElementById("toast");
+
+    let activePage = "default";
+
+    let activeTab = "general";
+    let activeSetting = null;
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 1100);
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("Copied to clipboard.");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Copied.");
+      }
+    }
+
+    function openModal(setting){
+      const info = setting.info;
+      if (!info) return;
+
+      activeSetting = setting;
+      mTitle.textContent = setting.label;
+      const PAGE_LABELS = {default:'Default Options',sms:'SMS Options',sender:'Sender Information',delivery:'Delivery Methods',throttle:'Broadcast Throttling',bridges:'Conference Bridges',phone:'Phone Options',email:'Email - Header &amp; Footer'};
+      mMeta.textContent = `${activeTab.toUpperCase()} • ${PAGE_LABELS[activePage] || activePage}`;
+      mWhat.textContent = info.what || "—";
+      mWhen.textContent = info.when || "—";
+      mWatch.textContent = info.watch || "—";
+      mTalk.textContent = info.talk || "—";
+
+      mBest.innerHTML = "";
+      (info.best || []).forEach(b=>{
+        const li = document.createElement("li");
+        li.textContent = b;
+        mBest.appendChild(li);
+      });
+      if (!mBest.childElementCount){
+        const li = document.createElement("li");
+        li.textContent = "—";
+        mBest.appendChild(li);
+      }
+
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      activeSetting = null;
+    }
+
+    function matchesSearch(setting){
+      const q = searchEl.value.trim().toLowerCase();
+      if (!q) return true;
+      const info = setting.info || {};
+      const hay = [
+        setting.label,
+        (info.what || ""),
+        (info.when || ""),
+        (info.watch || ""),
+        (info.talk || ""),
+        (info.best || []).join(" ")
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function makeToggle(on){
+      const wrap = document.createElement("div");
+      wrap.className = `toggle ${on ? "on" : ""}`;
+      wrap.setAttribute("role","switch");
+      wrap.setAttribute("aria-checked", String(!!on));
+
+      const knob = document.createElement("div");
+      knob.className = "knob";
+      wrap.appendChild(knob);
+
+      wrap.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const now = wrap.classList.toggle("on");
+        wrap.setAttribute("aria-checked", String(now));
+        const state = wrap.parentElement?.querySelector(".state");
+        if (state) state.textContent = now ? "On" : "Off";
+      });
+
+      return wrap;
+    }
+
+    function makeInfoIcon(setting){
+      const info = document.createElement("div");
+      info.className = "info";
+      info.textContent = "i";
+      info.title = "Click for explanation";
+      info.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        openModal(setting);
+      });
+      return info;
+    }
+
+    function render(){
+      contentEl.innerHTML = "";
+
+      const list = (PAGES[activePage] && PAGES[activePage][activeTab]) ? PAGES[activePage][activeTab] : [];
+      const filtered = list.filter(matchesSearch);
+
+      if (!filtered.length){
+        const empty = document.createElement("div");
+        empty.style.padding = "10px 0 18px";
+        empty.style.color = "#5b6475";
+        empty.style.fontSize = "13px";
+        empty.textContent = "No results. Try a different search term or reset.";
+        contentEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(setting => {
+        if (setting.type === "note"){
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `
+            <div class="left">
+              <div class="labelWrap">
+                <div class="label" style="cursor:default">${escapeHtml(setting.label)}</div>
+                <div class="hint">${escapeHtml(setting.note || "")}</div>
+              </div>
+            </div>
+            <div class="right"></div>
+          `;
+          contentEl.appendChild(row);
+          return;
+        }
+
+        
+        if (setting.type === "info"){
+          const row = document.createElement("div");
+          row.className = "row";
+          row.addEventListener("click", ()=>openModal(setting));
+
+          const left = document.createElement("div");
+          left.className = "left";
+
+          const labelWrap = document.createElement("div");
+          labelWrap.className = "labelWrap";
+
+          const label = document.createElement("div");
+          label.className = "label";
+          label.textContent = setting.label;
+          label.addEventListener("click", (e)=>{ e.stopPropagation(); openModal(setting); });
+
+          label.appendChild(makeInfoIcon(setting));
+
+          const hint = document.createElement("div");
+          hint.className = "hint";
+          hint.textContent = setting.info?.what ? setting.info.what : "Click to view details.";
+
+          labelWrap.appendChild(label);
+          labelWrap.appendChild(hint);
+          left.appendChild(labelWrap);
+
+          const right = document.createElement("div");
+          right.className = "right";
+
+          contentEl.appendChild(row);
+          row.appendChild(left);
+          row.appendChild(right);
+          return;
+        }
+
+const row = document.createElement("div");
+        row.className = "row";
+        row.addEventListener("click", ()=>openModal(setting));
+
+        const left = document.createElement("div");
+        left.className = "left";
+
+        const labelWrap = document.createElement("div");
+        labelWrap.className = "labelWrap";
+
+        const label = document.createElement("div");
+        label.className = "label";
+        label.textContent = setting.label;
+        label.addEventListener("click", (e)=>{ e.stopPropagation(); openModal(setting); });
+
+        label.appendChild(makeInfoIcon(setting));
+
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = (setting.info && setting.info.what) ? setting.info.what : "Click to add explanation.";
+
+        labelWrap.appendChild(label);
+        labelWrap.appendChild(hint);
+
+        left.appendChild(labelWrap);
+
+        const right = document.createElement("div");
+        right.className = "right";
+
+        if (setting.type === "toggle"){
+          const t = makeToggle(!!setting.defaultOn);
+          const state = document.createElement("div");
+          state.className = "state";
+          state.textContent = setting.defaultOn ? "On" : "Off";
+          right.appendChild(t);
+          right.appendChild(state);
+        }
+
+        if (setting.type === "select"){
+          const sel = document.createElement("select");
+          sel.className = "select";
+          (setting.options || []).forEach(opt => {
+            const o = document.createElement("option");
+            o.value = opt; o.textContent = opt;
+            if (opt === setting.defaultValue) o.selected = true;
+            sel.appendChild(o);
+          });
+          sel.addEventListener("click", e=>e.stopPropagation());
+          right.appendChild(sel);
+        }
+
+        if (setting.type === "number"){
+          const n = document.createElement("input");
+          n.type = "number";
+          n.className = "num";
+          n.value = setting.defaultValue ?? "";
+          n.addEventListener("click", e=>e.stopPropagation());
+          const unit = document.createElement("div");
+          unit.className = "state";
+          unit.style.width = "auto";
+          unit.textContent = setting.unit || "";
+          right.appendChild(n);
+          right.appendChild(unit);
+        }
+
+        if (setting.type === "cycles"){
+          const wrap = document.createElement("div");
+          wrap.style.display = "flex";
+          wrap.style.gap = "10px";
+          wrap.style.alignItems = "center";
+
+          const max = document.createElement("input");
+          max.type = "number";
+          max.className = "num";
+          max.value = setting.defaultMax ?? 2;
+          max.addEventListener("click", e=>e.stopPropagation());
+
+          const maxLbl = document.createElement("div");
+          maxLbl.className = "state";
+          maxLbl.style.width = "auto";
+          maxLbl.textContent = "Maximum";
+
+          const def = document.createElement("input");
+          def.type = "number";
+          def.className = "num";
+          def.value = setting.defaultDefault ?? 1;
+          def.addEventListener("click", e=>e.stopPropagation());
+
+          const defLbl = document.createElement("div");
+          defLbl.className = "state";
+          defLbl.style.width = "auto";
+          defLbl.textContent = "Default";
+
+          wrap.appendChild(max);
+          wrap.appendChild(maxLbl);
+          wrap.appendChild(def);
+          wrap.appendChild(defLbl);
+
+          right.appendChild(wrap);
+        }
+
+        contentEl.appendChild(row);
+        row.appendChild(left);
+        row.appendChild(right);
+      });
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab").forEach(t=>{
+      t.addEventListener("click", ()=>{
+        document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+        t.classList.add("active");
+        activeTab = t.dataset.tab;
+        searchEl.value = "";
+        render();
+      });
+    });
+
+
+    // =========================
+    // Page navigation (right-side list)
+    // =========================
+    const pageTitleEl = document.getElementById("pageTitle");
+    const pageSubEl = document.getElementById("pageSub");
+
+    function applyPageUI(){
+      const pageName = (activePage === "default") ? "Default Options" : (activePage === "sms" ? "SMS Options" : activePage);
+      if(pageTitleEl) pageTitleEl.textContent = `Everbridge AM/CSM Quick Reference Hub`;
+      // Keep the same explanatory subtitle
+      if(pageSubEl){
+        pageSubEl.innerHTML = "Click any setting name or the <b>i</b> icon to open a pop-up with: what it does, when to use it, operational considerations, and CSM recommended best practices.";
+      }
+    }
+
+    document.querySelectorAll("#nav .navItem[data-page]").forEach(item=>{
+      item.addEventListener("click", ()=>{
+        const page = item.getAttribute("data-page");
+        if(!page || !PAGES[page]) return;
+
+        document.querySelectorAll("#nav .navItem").forEach(x=>x.classList.remove("active"));
+        item.classList.add("active");
+
+        activePage = page;
+        activeTab = "general";
+
+        // Set top tabs to General on page switch
+        document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+        const generalTab = document.querySelector('.tab[data-tab="general"]');
+        if(generalTab) generalTab.classList.add("active");
+
+        searchEl.value = "";
+        applyPageUI();
+        render();
+      });
+    });
+
+    applyPageUI();
+
+    // Search + reset
+    searchEl.addEventListener("input", render);
+    resetEl.addEventListener("click", ()=>{
+      searchEl.value = "";
+      render();
+    });
+
+    // Modal close
+    closeBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e)=>{ if(e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeModal(); });
+
+    // Copy buttons
+    copyTalkBtn.addEventListener("click", ()=>{
+      if(!activeSetting) return;
+      copyText(activeSetting.info?.talk || "");
+    });
+    copyBestBtn.addEventListener("click", ()=>{
+      if(!activeSetting) return;
+      copyText((activeSetting.info?.best || []).join("\n"));
+    });
+    copyAllBtn.addEventListener("click", ()=>{
+      const list = ((PAGES[activePage] && PAGES[activePage][activeTab]) ? PAGES[activePage][activeTab] : []).filter(s=>s.type !== "note");
+      const blocks = list.map(s=>{
+        const i = s.info || {};
+        return [
+          s.label,
+          `What it does: ${i.what||""}`,
+          `When to use: ${i.when||""}`,
+          `Operational considerations: ${i.watch||""}`,
+          `Best practice: ${(i.best||[]).join(" | ")}`,
+          `Talk track: ${i.talk||""}`
+        ].join("\n");
+      }).join("\n\n---\n\n");
+      copyText(blocks);
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
